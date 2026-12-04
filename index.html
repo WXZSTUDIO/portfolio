@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/misans@5.0.0/lib/Normal/MiSansVF.min.css" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -40,7 +40,7 @@
   --bg:#F4F4F0; --ink:#2B3028; --muted:#8A8D84; --line:rgba(43,48,40,.12);
   --sage:#B9C7A5; --butter:#E6E08F; --sky:#B7C6E3; --dark:#2B3028;
   --radius:20px; --ease:cubic-bezier(.22,1,.36,1);
-  --serif:'Instrument Serif',Georgia,serif;
+  --serif:'Instrument Serif','Noto Serif SC',Georgia,serif;
   --sans:'Inter','Noto Sans SC','MiSans VF','PingFang SC',sans-serif;
 }
 html,body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -69,7 +69,7 @@ section[id]{scroll-margin-top:96px}
 /* ---------- type ---------- */
 .eyebrow{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .big-type{font-family:var(--serif);font-size:clamp(30px,4.6vw,52px);font-weight:400;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
-.big-type em{font-style:italic}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--muted);font-weight:300}
 .lede{margin-top:20px;max-width:44rem;font-size:14px;line-height:1.9;color:var(--muted)}
 .sub-zh{display:block;margin-top:10px;font-size:12px;letter-spacing:.08em;color:var(--muted)}
 
@@ -105,39 +105,52 @@ section[id]{scroll-margin-top:96px}
 @media(max-width:640px){.nav-links{display:none}.nav-in{height:60px}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:min(92svh,820px);display:grid;place-items:center;
+.hero{position:relative;min-height:min(100svh,860px);display:grid;place-items:center;
   padding:124px 0 96px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-radial-gradient(circle at 50% 48%,transparent 0 140px,var(--line) 140px 141px);
   -webkit-mask-image:radial-gradient(circle at 50% 48%,#000 18%,transparent 72%);
   mask-image:radial-gradient(circle at 50% 48%,#000 18%,transparent 72%)}
-.hero-in{position:relative;z-index:3;text-align:center;max-width:620px;padding:0 20px}
+.hero-in{position:relative;z-index:2;text-align:center;max-width:760px;padding:0 20px}
 .hero-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.hero-title{margin-top:24px;font-family:var(--serif);font-size:clamp(42px,6.4vw,84px);
-  font-weight:400;line-height:1.02;letter-spacing:-.02em;color:var(--ink)}
+.hero-title{margin-top:24px;font-family:var(--serif);font-size:clamp(34px,5vw,68px);
+  font-weight:400;line-height:1.16;letter-spacing:-.01em;color:var(--ink)}
 .hero-title span,.hero-title em{display:block}
-.hero-title em{font-style:italic}
+.hero-title span{font-weight:500}
+.hero-title em{font-style:normal;color:var(--muted);font-weight:300}
 .hero-sub{margin-top:22px;font-size:13px;line-height:1.9;color:var(--muted)}
 .folders{position:absolute;inset:0;z-index:4;pointer-events:none}
-.folder{position:absolute;pointer-events:auto;display:block;
-  width:clamp(180px,19vw,268px);height:clamp(132px,14vw,186px);
-  transform:rotate(var(--r));transition:transform .5s var(--ease)}
-.f-work{left:3%;top:15%}
-.f-about{right:4%;top:13%}
-.f-play{left:6%;bottom:16%}
-.f-talk{right:5%;bottom:14%}
-.folder .sheet{position:absolute;inset:14px 20px 46px;background:#fff;border-radius:10px;overflow:hidden;
-  box-shadow:0 10px 24px -10px rgba(43,48,40,.28);transition:transform .5s var(--ease)}
+
+/* four-layer floating folder: back + label tab, two sheets, front */
+.folder{position:absolute;display:block;pointer-events:auto;color:var(--ink);
+  width:clamp(220px,24vw,340px);aspect-ratio:1.45;
+  transform:rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.f-work{left:7%;top:16%}
+.f-about{right:7%;top:14%}
+.f-play{left:10%;bottom:9%}
+.f-talk{right:9%;bottom:8%}
+.folder .back{position:absolute;inset:14% 0 0;border-radius:18px;background:var(--d)}
+.folder .back::before{content:"";position:absolute;left:0;top:-13%;width:40%;height:15%;
+  background:var(--d);border-radius:14px 0 0 0;
+  clip-path:polygon(0 0,80% 0,100% 100%,0 100%)}
+.folder .sheet{position:absolute;left:6%;right:6%;top:4%;bottom:30%;border-radius:8px;
+  overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(43,48,40,.14);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .folder .sheet img,.folder .sheet video{width:100%;height:100%;object-fit:cover;display:block}
-.folder .front{position:absolute;inset:42px 0 0;border-radius:var(--radius);padding:16px 18px;
-  background:var(--c);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 74%,#fff),var(--c));
-  box-shadow:0 22px 44px -16px rgba(43,48,40,.32);
-  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
-  font-family:var(--serif);font-size:clamp(17px,1.5vw,22px);line-height:1;color:var(--ink)}
-.folder .front i{font:11px 'IBM Plex Mono',monospace;font-style:normal;opacity:.6}
-.f-talk .front{background:var(--dark);color:var(--bg)}
-.folder:hover{transform:rotate(0deg) translateY(-8px)}
-.folder:hover .sheet{transform:translateY(-20px)}
+.folder .s2{left:10%;right:10%;top:7%;background:#F4F4EF;transform:rotate(3deg)}
+.folder .s1{transform:rotate(-2.5deg)}
+.folder .front{position:absolute;left:0;right:0;bottom:0;height:60%;
+  border-radius:18px;padding:5% 7%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 22px 34px -14px rgba(43,48,40,.35);
+  font-family:var(--serif);font-size:clamp(17px,1.8vw,24px);line-height:1;color:var(--ink)}
+.folder .front b{font-weight:500}
+.folder .front i{font:11px 'IBM Plex Mono',monospace;font-style:normal;opacity:.5}
+.folder.dark .front{color:#fff;background:linear-gradient(125deg,#3A3E35,#2B2E27)}
+.folder.dark .back{background:var(--d)}
+.folder:hover{transform:rotate(0deg) translateY(-10px)}
+.folder:hover .s1{transform:translateY(-16px) rotate(-4deg)}
+.folder:hover .s2{transform:translateY(-8px) rotate(5deg)}
 .hero-base{position:absolute;left:0;right:0;bottom:24px;z-index:3;max-width:1120px;margin:0 auto;
   padding:14px clamp(20px,5vw,40px) 0;border-top:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;gap:20px;
@@ -146,9 +159,10 @@ section[id]{scroll-margin-top:96px}
 @media(max-width:980px){
   .hero{display:block;padding:118px 0 48px;min-height:0}
   .hero-in{margin:0 auto}
-  .folders{position:relative;inset:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;
+  .folders{position:relative;inset:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
     width:100%;max-width:1120px;margin:52px auto 0;padding:0 clamp(20px,5vw,40px)}
-  .folder,.f-work,.f-about,.f-play,.f-talk{position:relative;inset:auto;width:100%;height:160px;margin:0;transform:none}
+  .folder,.f-work,.f-about,.f-play,.f-talk{position:relative;inset:auto;width:100%;height:auto;
+    margin:0;--r:0deg;transform:none}
   .folder:hover{transform:translateY(-6px)}
   .hero-base{position:relative;bottom:auto;margin-top:44px}
 }
@@ -372,7 +386,7 @@ section[id]{scroll-margin-top:96px}
   <header class="nav" id="topnav">
     <div class="nav-in">
       <a class="nav-logo" href="#top" data-anchor><img src="assets/logo/logo-black.png" alt="STUDIO (WXZ)"></a>
-      <span class="nav-pos">Commercial film · Brand visual · Seoul</span>
+      <span class="nav-pos">商业影像 · 品牌视觉 · 首尔</span>
       <nav class="nav-links">
         <a href="#partners" data-anchor>合作</a>
         <a href="#show" data-anchor>作品</a>
@@ -386,37 +400,44 @@ section[id]{scroll-margin-top:96px}
   <!-- ===== hero ===== -->
   <section class="hero" id="top">
     <div class="hero-in">
-      <p class="hero-kicker mono" data-reveal style="transition-delay:.1s">STUDIO (WXZ) · VISUAL PRODUCTION</p>
+      <p class="hero-kicker mono" data-reveal style="transition-delay:.1s">STUDIO (WXZ) · 商业影像与品牌视觉</p>
       <h1 class="hero-title" data-reveal style="transition-delay:.2s">
-        <span>Clear by design.</span><em>Felt by people.</em>
+        <span>把画面拍得清楚。</span><em>也让它被记住。</em>
       </h1>
       <p class="hero-sub" data-reveal style="transition-delay:.32s">
-        把画面拍得清楚，也让它被记住。<br>
         广告影像 · 产品内容 · 社交短视频 · 品牌视觉设计
       </p>
     </div>
     <div class="folders">
-      <a class="folder f-work" href="#show" data-anchor style="--c:var(--sage);--r:-6deg">
-        <span class="sheet"><video id="folderVideo" muted loop playsinline preload="none"
+      <a class="folder f-work" href="#show" data-anchor style="--c:#C3CFB0;--d:#A5B58F;--r:-5deg">
+        <span class="back"></span>
+        <span class="sheet s2"></span>
+        <span class="sheet s1"><video id="folderVideo" muted loop playsinline preload="none"
           poster="https://raw.githubusercontent.com/WXZSTUDIO/homepage/main/public/cases/v01_frame.jpg"
           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"></video></span>
-        <span class="front">Selected work <i>01</i></span>
+        <span class="front"><b>精选作品</b><i>01</i></span>
       </a>
-      <a class="folder f-about" href="#about" data-anchor style="--c:var(--butter);--r:5deg">
-        <span class="sheet"><img src="https://raw.githubusercontent.com/WXZSTUDIO/homepage/main/public/cases/v02_frame.jpg" alt=""></span>
-        <span class="front">About me <i>02</i></span>
+      <a class="folder f-about" href="#about" data-anchor style="--c:#EBE59A;--d:#CDC46E;--r:4deg">
+        <span class="back"></span>
+        <span class="sheet s2"></span>
+        <span class="sheet s1"><img src="https://raw.githubusercontent.com/WXZSTUDIO/homepage/main/public/cases/v02_frame.jpg" alt=""></span>
+        <span class="front"><b>关于我们</b><i>02</i></span>
       </a>
-      <a class="folder f-play" href="#services" data-anchor style="--c:var(--sky);--r:-5deg">
-        <span class="sheet"><img src="https://raw.githubusercontent.com/WXZSTUDIO/homepage/main/public/cases/v03_frame.jpg" alt=""></span>
-        <span class="front">Playground <i>03</i></span>
+      <a class="folder f-play" href="#services" data-anchor style="--c:#C3CDE8;--d:#9FB0D6;--r:-4deg">
+        <span class="back"></span>
+        <span class="sheet s2"></span>
+        <span class="sheet s1"><img src="https://raw.githubusercontent.com/WXZSTUDIO/homepage/main/public/cases/v03_frame.jpg" alt=""></span>
+        <span class="front"><b>灵感实验</b><i>03</i></span>
       </a>
-      <a class="folder f-talk" href="#contact" data-anchor style="--r:6deg">
-        <span class="sheet"><img src="https://raw.githubusercontent.com/WXZSTUDIO/homepage/main/public/cases/v04_frame.jpg" alt=""></span>
-        <span class="front">Let's talk <i>04</i></span>
+      <a class="folder f-talk dark" href="#contact" data-anchor style="--c:#2F322B;--d:#1F211C;--r:5deg">
+        <span class="back"></span>
+        <span class="sheet s2"></span>
+        <span class="sheet s1"><img src="https://raw.githubusercontent.com/WXZSTUDIO/homepage/main/public/cases/v04_frame.jpg" alt=""></span>
+        <span class="front"><b>聊聊合作</b><i>04</i></span>
       </a>
     </div>
     <div class="hero-base mono">
-      <span id="workCount">32 SELECTED WORKS · SEOUL</span>
+      <span id="workCount">32 件作品 · 首尔</span>
       <a href="#show" data-anchor>向下探索 ↓</a>
     </div>
   </section>
@@ -426,11 +447,11 @@ section[id]{scroll-margin-top:96px}
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div>
-          <p class="eyebrow mono">01 — Clients &amp; Partners</p>
-          <h2 class="big-type" style="margin-top:16px">Clients &amp; <em>partners.</em></h2>
-          <span class="sub-zh">合作品牌</span>
+          <p class="eyebrow mono">01 — 合作品牌</p>
+          <h2 class="big-type" style="margin-top:16px">合作品牌与<em>伙伴。</em></h2>
+          <span class="sub-zh">精选合作品牌</span>
         </div>
-        <span class="count-note mono">SELECTED CLIENTS &amp; PARTNERS</span>
+        <span class="count-note mono" id="brandCount"></span>
       </div>
       <div class="brand-grid" id="brandGrid"></div>
     </div>
@@ -440,8 +461,8 @@ section[id]{scroll-margin-top:96px}
   <section class="statement">
     <div class="wrap">
       <div class="rule" data-reveal></div>
-      <p class="eyebrow mono" data-reveal style="transition-delay:.08s">02 — The studio</p>
-      <h2 class="big-type" data-reveal style="transition-delay:.16s">From concept <em>to final cut.</em></h2>
+      <p class="eyebrow mono" data-reveal style="transition-delay:.08s">02 — 工作室</p>
+      <h2 class="big-type" data-reveal style="transition-delay:.16s">从创意企划，<em>到最终交付。</em></h2>
       <span class="sub-zh" data-reveal style="transition-delay:.2s">从创意企划到最终交付，统一品牌视觉表达。</span>
       <p class="lede" data-reveal style="transition-delay:.26s">
         我们提供广告影像、商业内容、品牌视觉设计及 AI 辅助影像制作，
@@ -454,7 +475,7 @@ section[id]{scroll-margin-top:96px}
   <!-- ===== services ===== -->
   <section class="svc" id="services">
     <div class="wrap">
-      <p class="eyebrow mono" data-reveal>03 — What we do</p>
+      <p class="eyebrow mono" data-reveal>03 — 我们做什么</p>
       <div class="svc-list">
         <div class="svc-row" data-reveal>
           <span class="svc-num mono">01</span>
@@ -490,13 +511,13 @@ section[id]{scroll-margin-top:96px}
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div>
-          <p class="eyebrow mono">04 — Selected work</p>
-          <h2 class="big-type" style="margin-top:16px">Selected <em>work.</em></h2>
-          <span class="sub-zh">精选作品</span>
+          <p class="eyebrow mono">04 — 作品展馆</p>
+          <h2 class="big-type" style="margin-top:16px">精选<em>作品。</em></h2>
+          <span class="sub-zh">项目案例</span>
         </div>
         <div class="viewbar" id="viewBar">
-          <button class="vchip active" data-view="grid">GRID 网格</button>
-          <button class="vchip" data-view="group">BY TAG 按标签</button>
+          <button class="vchip active" data-view="grid">网格</button>
+          <button class="vchip" data-view="group">按标签</button>
         </div>
       </div>
 
@@ -507,13 +528,13 @@ section[id]{scroll-margin-top:96px}
       <div class="tagbar" id="tagFmt" data-reveal style="transition-delay:.16s"></div>
 
       <div class="utilrow" data-reveal style="transition-delay:.2s">
-        <span class="count-note mono" id="filterNote">SHOWING · ALL</span>
+        <span class="count-note mono" id="filterNote">当前：全部</span>
         <span class="gbar" id="groupBar">
-          <span class="gbar-label mono">GROUP BY</span>
+          <span class="gbar-label mono">分组：</span>
           <button class="vchip active" data-by="industry">行业</button>
           <button class="vchip" data-by="format">形式</button>
         </span>
-        <button class="clearbtn mono off" id="clearBtn">CLEAR ✕</button>
+        <button class="clearbtn mono off" id="clearBtn">清除 ✕</button>
       </div>
 
       <div id="works"></div>
@@ -528,8 +549,8 @@ section[id]{scroll-margin-top:96px}
           <img src="assets/img/avatar.jpg" alt="STUDIO (WXZ)">
         </div>
         <div class="about-copy" data-reveal style="transition-delay:.1s">
-          <p class="eyebrow mono">05 — About</p>
-          <h2>Studio <em>(WXZ).</em></h2>
+          <p class="eyebrow mono">05 — 关于</p>
+          <h2>STUDIO <em>(WXZ)</em></h2>
           <span class="sub-zh">关于工作室 · 立足首尔</span>
           <p class="body">
             STUDIO (WXZ) 是一家立足首尔的商业影像与视觉设计工作室，
@@ -544,7 +565,7 @@ section[id]{scroll-margin-top:96px}
             </a>
             <button class="icobtn" id="wxCopy">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l18-7-7 18-2-7-9-4z"/></svg>
-              WECHAT · ICF304
+              微信 · ICF304
             </button>
           </div>
         </div>
@@ -555,8 +576,8 @@ section[id]{scroll-margin-top:96px}
   <!-- ===== contact ===== -->
   <section class="contact" id="contact">
     <div class="wrap">
-      <p class="eyebrow mono" data-reveal>06 — Let's talk</p>
-      <h2 data-reveal style="transition-delay:.1s">Next project, <em>start here.</em></h2>
+      <p class="eyebrow mono" data-reveal>06 — 聊聊合作</p>
+      <h2 data-reveal style="transition-delay:.1s">让下一个想法，<em>成为画面。</em></h2>
       <p class="zh-line" data-reveal style="transition-delay:.16s">下一个项目，从一次沟通开始。</p>
       <p class="sub" data-reveal style="transition-delay:.2s">告诉我们项目目标、所需内容、预算范围与预期时间。我们通常会在 1 个工作日内回复，并进一步确认需求与制作安排。</p>
       <div class="contact-actions" data-reveal style="transition-delay:.3s">
@@ -575,7 +596,7 @@ section[id]{scroll-margin-top:96px}
         <p class="foot-motto">商业影像与品牌视觉设计 · 立足首尔，服务全球客户</p>
         <p class="foot-lang">合作语言：中文 / 한국어 / English</p>
       </div>
-      <p class="foot-cp">© 2026 STUDIO (WXZ) · ALL RIGHTS RESERVED · SEOUL <span id="seoul">--:--:--</span></p>
+      <p class="foot-cp">© 2026 STUDIO (WXZ) · 保留所有画面权利 · 首尔 <span id="seoul">--:--:--</span></p>
     </div>
   </footer>
 
@@ -585,7 +606,7 @@ section[id]{scroll-margin-top:96px}
     <button class="modal-close" id="modalClose" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="modal-media" id="modalMedia"></div>
     <div class="modal-body">
-      <div class="modal-kicker"><span id="modalCat">WORK</span><span id="modalBrand">STUDIO (WXZ)</span></div>
+      <div class="modal-kicker"><span id="modalCat">作品</span><span id="modalBrand">STUDIO (WXZ)</span></div>
       <h3 class="modal-title" id="modalTitle"></h3>
       <div class="modal-meta" id="modalMeta"></div>
       <div class="modal-stats" id="modalStats"></div>
@@ -682,7 +703,7 @@ function makeFeature(w, i){
   card.innerHTML =
     '<div class="feature-inner"><img src="'+w.img+'" alt="'+esc(w.title)+'" loading="lazy"></div>'+
     '<div class="feature-body"><h3>'+esc(w.title)+'</h3>'+
-      '<div class="feature-labels"><span>FORM</span><span>INTERACTION STUDY</span></div></div>';
+      '<div class="feature-labels"><span>影像</span><span>视觉研究</span></div></div>';
   return card;
 }
 
@@ -698,7 +719,7 @@ function makeRow(w, i){
   row.innerHTML =
     '<span class="row-thumb" style="--c:'+PALETTE[(i||0) % PALETTE.length]+'"><img src="'+w.img+'" alt="'+esc(w.title)+'" loading="lazy"></span>'+
     '<h3 class="row-title">'+esc(w.title)+'</h3>'+
-    '<p class="row-desc">'+esc(w.tag)+(w.likes?' · '+fmt(w.likes)+' LIKES':'')+
+    '<p class="row-desc">'+esc(w.tag)+(w.likes?' · '+fmt(w.likes)+' 点赞':'')+
       (chips?'<span class="row-tags">'+chips+'</span>':'')+'</p>'+
     '<span class="row-arrow">↗</span>';
   return row;
@@ -738,7 +759,7 @@ CATS.forEach(function(c){
 function buildTags(el, g){
   var lab = document.createElement("span");
   lab.className = "tagbar-label mono";
-  lab.textContent = g.k==="industry" ? "INDUSTRY 行业" : "FORMAT 形式";
+  lab.textContent = g.k==="industry" ? "行业" : "形式";
   el.appendChild(lab);
   g.tags.forEach(function(t){
     var b = document.createElement("button");
@@ -786,7 +807,7 @@ function groupSection(title, items){
   sec.className = "gsec";
   var head = document.createElement("div");
   head.className = "gsec-head";
-  head.innerHTML = '<h3>'+esc(title)+'</h3><span class="gcnt mono">'+items.length+' WORKS</span>' +
+  head.innerHTML = '<h3>'+esc(title)+'</h3><span class="gcnt mono">'+items.length+' 件</span>' +
     (ALL_TAGS.indexOf(title) >= 0 ? '<button class="gmore" data-only="'+esc(title)+'">只看这个 →</button>' : "");
   var g = document.createElement("div");
   g.className = "work-list";
@@ -804,13 +825,14 @@ function rowList(list){
 function render(){
   var list = WORKS.filter(match);
   works.innerHTML = "";
-  note.textContent = "SHOWING · " + list.length + " / " + WORKS.length +
+  note.textContent = "当前：" + (state.cat==="all" ? "全部" : CAT_MAP[state.cat].zh) +
+    " · " + list.length + " / " + WORKS.length +
     (state.tags.length ? " · #" + state.tags.join(" #") : "");
   if(!list.length){
     works.className = "";
     var e = document.createElement("div");
     e.className = "empty";
-    e.textContent = "这个组合下还没有作品 —— 点 CLEAR ✕ 看全部。";
+    e.textContent = "这个组合下还没有作品 —— 点「清除 ✕」看全部。";
     works.appendChild(e);
     return;
   }
@@ -912,7 +934,7 @@ readUrl(); syncChips(); render();
 
 /* 首屏作品数：随 WORKS 动态更新，避免增删案例后数字失真 */
 var wcEl = document.getElementById("workCount");
-if(wcEl) wcEl.textContent = WORKS.length + " SELECTED WORKS";
+if(wcEl) wcEl.textContent = WORKS.length + " 件作品 · 首尔";
 
 /* ===== partners ===== */
 var LOGOS = [
@@ -933,6 +955,8 @@ LOGOS.forEach(function(L){
   cell.innerHTML = '<img src="'+L[0]+'" alt="'+L[1]+'">';
   brandGrid.appendChild(cell);
 });
+var bcEl = document.getElementById("brandCount");
+if(bcEl) bcEl.textContent = LOGOS.length + " 家品牌";
 (function(){
   var el = document.getElementById("seoul");
   function tick(){
@@ -949,7 +973,7 @@ function openModal(id){
   var media = document.getElementById("modalMedia");
   media.className = "modal-media";
   media.innerHTML = '<div class="modal-loading"><div class="spin"></div><div>正在把灵感装进盒子…</div></div>';
-  document.getElementById("modalCat").textContent = CAT_MAP[w.cat].en;
+  document.getElementById("modalCat").textContent = CAT_MAP[w.cat].zh;
   document.getElementById("modalBrand").textContent = w.brand || "STUDIO (WXZ)";
   document.getElementById("modalTitle").textContent = w.title;
   document.getElementById("modalMeta").innerHTML =
@@ -959,8 +983,8 @@ function openModal(id){
   var st = document.getElementById("modalStats");
   if(w.likes){
     st.style.display = "flex";
-    st.innerHTML = '<div class="st"><b>'+fmt(w.likes)+'</b><span>Likes 点赞</span></div>'+
-                   '<div class="st"><b>'+fmt(w.saves)+'</b><span>Saves 收藏</span></div>';
+    st.innerHTML = '<div class="st"><b>'+fmt(w.likes)+'</b><span>点赞</span></div>'+
+                   '<div class="st"><b>'+fmt(w.saves)+'</b><span>收藏</span></div>';
   } else { st.style.display = "none"; st.innerHTML = ""; }
   /* 无独立描述时不做任何“全流程独立制作”的默认声明：
      仅给出项目类型，负责环节与交付内容待逐案填写。 */
