@@ -7,5 +7,11 @@ export default defineConfig({
   build: {
     sourcemap: false,
     outDir: 'dist',
+    rollupOptions: {
+      input: {
+        index: 'index.html',
+        deck: 'deck.html',
+      },
+    },
   },
 })
