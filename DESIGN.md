@@ -91,7 +91,7 @@ WXZ STUDIO's landing page follows a monochrome studio grid: pure black stage, wh
 
 ## Typography
 
-`display` is large, tight and confident, used for the hero spaces and section titles. `heading` is used for service and card titles. `body` stays compact and left-aligned. `mono` labels navigation, eyebrow text, tags, numbers and buttons.
+`display` is large, tight and confident, used for section titles. `heading` is used for service and card titles. `body` stays compact and left-aligned. `mono` labels navigation, eyebrow text, tags, numbers and buttons. The hero wordmark `wxz` is live text in Raleway Bold (700), never an image file; it is composed from layered gradient-clipped text so the fill stays editable.
 
 ## Layout & Spacing
 
@@ -103,11 +103,11 @@ Desktop: full-width sections with `4vw` side padding, two-column work grid, thre
 
 ## Motion & Micro-interactions
 
-Section reveals are subtle 14px rises. Filter and FAQ interactions are immediate. Motion video previews pause under `prefers-reduced-motion`; all transitions become instant.
+Section reveals are subtle 14px rises. Filter and FAQ interactions are immediate. The hero uses a tall outer scroll region with a `position: sticky` inner layer: scroll progress drives a compositor-only `transform: scale()` on the wordmark (never `font-size`, so no reflow), while CSS variables shift the holographic gradient, hue rotation and refraction halo. Ambient shimmer is continuous; the scroll-linked flow is frame-throttled with `requestAnimationFrame`. Under `prefers-reduced-motion` the tall region collapses to one viewport, the scale stays at 1 and all ambient animation stops.
 
 ## Voice & Content Strategy
 
-Chinese first; German and English appear only as structural labels borrowed from the reference grid (`PROJEKTE`, `LEISTUNGEN`, `ÜBER UNS`, `FAQ`, `get in touch!`). Case names stay factual. Testimonials are explicitly marked as role examples.
+Chinese first; English is used only for structural labels (`PROJECTS`, `SERVICES`, `ABOUT US`, `FAQ`, `GET IN TOUCH!`). Case names stay factual. Testimonials and motion-video sections have been removed; the client wall is a scrolling, auto-looping brand strip.
 
 ## Components
 
@@ -118,5 +118,5 @@ Chinese first; German and English appear only as structural labels borrowed from
 
 - Do keep the background black and let images carry color.
 - Do use blue only for active states and primary actions.
-- Don't add gradients, glows or frosted glass to this system.
-- Don't hotlink assets; everything lives in `public/assets/`.
+- Don't add gradients or glows to cards, sections or buttons — the holographic treatment is reserved exclusively for the hero wordmark.
+- Don't hotlink assets; everything lives in `public/assets/` and fonts are self-hosted through `@fontsource`.

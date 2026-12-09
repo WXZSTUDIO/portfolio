@@ -7,7 +7,8 @@ export type WorkCategory = 'all' | 'campaign' | 'content' | 'space' | 'people'
 
 export const SITE = {
   brand: COMPANY.name,
-  logo: './assets/logo-white.png',
+  // Hero wordmark is live text in Raleway Bold — no image file.
+  wordmark: 'wxz',
   nav: [
     { label: '作品', href: '#work' },
     { label: '服务', href: '#services' },

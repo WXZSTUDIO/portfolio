@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight, Check, Copy, Minus, Plus } from 'lucide-react'
 import { SITE, type WorkCategory } from './site'
 
@@ -39,18 +39,72 @@ function TopNav() {
 
 function Hero() {
   const h = SITE.hero
+  const zoneRef = useRef<HTMLDivElement>(null)
+  const markRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const zone = zoneRef.current
+    const mark = markRef.current
+    if (!zone || !mark) return
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) {
+      mark.style.transform = 'translate3d(0,0,0) scale(1)'
+      return
+    }
+
+    let raf = 0
+    const render = () => {
+      raf = 0
+      const rect = zone.getBoundingClientRect()
+      // travel = tall outer region minus the one sticky viewport
+      const travel = Math.max(1, rect.height - window.innerHeight)
+      const p = Math.min(1, Math.max(0, -rect.top / travel))
+      const eased = p * p * (3 - 2 * p) // smoothstep: shrinks across the whole scroll
+      // Only transform changes → compositor-only, no layout/reflow, 60fps.
+      // font-size is never touched.
+      mark.style.transform = `translate3d(0,0,0) scale(${(1 - eased * 0.78).toFixed(4)})`
+      // Scroll progress drives the holographic gradient + refraction halo.
+      zone.style.setProperty('--p', p.toFixed(4))
+      zone.style.setProperty('--flow', `${(p * 260).toFixed(2)}%`)
+      zone.style.setProperty('--hue', `${(p * 220).toFixed(1)}deg`)
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(render) }
+    render()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  const word = SITE.wordmark
   return (
-    <header className="hero" id="top">
-      <div className="hero-side hero-side-left mono">
-        {h.left.map(t => <span key={t}>{t}</span>)}
-      </div>
-      <img className="hero-mark" src={SITE.logo} alt={SITE.brand} />
-      <div className="hero-side hero-side-right mono">
-        {h.right.map(t => <span key={t}>{t}</span>)}
-      </div>
-      <a className="pill pill-outline hero-cta mono" href={h.ctaHref}>{h.cta} <ArrowUpRight size={14} /></a>
-      <a className="hero-scroll mono" href="#intro"><ArrowDown size={13} /> {h.scroll}</a>
-    </header>
+    // Outer tall region: the scroll distance that drives the effect.
+    <div className="hero-zone" id="top" ref={zoneRef}>
+      {/* Inner sticky layer: the letters stay pinned at the screen centre. */}
+      <header className="hero">
+        <div className="hero-side hero-side-left mono hero-chrome">
+          {h.left.map(t => <span key={t}>{t}</span>)}
+        </div>
+
+        <div className="hero-mark" ref={markRef} role="img" aria-label={`${SITE.brand} wordmark`}>
+          <span className="mark-layer mark-halo" aria-hidden="true">{word}</span>
+          <span className="mark-layer mark-refract" aria-hidden="true">{word}</span>
+          <span className="mark-layer mark-glass" aria-hidden="true">{word}</span>
+          <span className="mark-layer mark-sheen" aria-hidden="true">{word}</span>
+          <span className="mark-layer mark-rim" aria-hidden="true">{word}</span>
+        </div>
+
+        <div className="hero-side hero-side-right mono hero-chrome">
+          {h.right.map(t => <span key={t}>{t}</span>)}
+        </div>
+        <a className="pill pill-outline hero-cta mono hero-chrome" href={h.ctaHref}>{h.cta} <ArrowUpRight size={14} /></a>
+        <a className="hero-scroll mono hero-chrome" href="#intro"><ArrowDown size={13} /> {h.scroll}</a>
+      </header>
+    </div>
   )
 }
 
