@@ -1,68 +1,161 @@
 // Landing page content. The 12-slide deck keeps its own content.ts.
 // Every visible string and asset path on the landing page lives here.
 
-import { COMPANY, IMAGES, IMAGE_ALTS, MISSION, CAPABILITIES } from './content'
+import { COMPANY, IMAGES, IMAGE_ALTS } from './content'
+
+export type WorkCategory = 'all' | 'campaign' | 'content' | 'space' | 'people'
 
 export const SITE = {
   brand: COMPANY.name,
+  wordmark: 'wxz',
   nav: [
-    { label: '影像', href: '#motion' },
     { label: '作品', href: '#work' },
-    { label: '能力', href: '#capabilities' },
+    { label: '服务', href: '#services' },
+    { label: '关于', href: '#about' },
     { label: '联系', href: '#contact' },
   ],
+  langs: ['中文', 'EN'],
   deckLabel: '12 页资料',
   deckHref: './deck.html',
+
   hero: {
-    eyebrow: 'WXZ STUDIO · SEOUL',
-    lines: ['vision', 'driven', 'design.'],
-    season: '把画面拍得清楚，也让它被记住',
-    intro: '影像不只是被看见，更要被记住。WXZ STUDIO 把企划、拍摄与后期放进同一套视觉语言里完成。',
-    introAlt: '从一句想法到一支成片，我们让品牌在不同媒介里保持清晰、克制，并且有辨识度。',
-    scroll: '向下滚动',
-    creditsTitle: '这次呈现，来自这些人',
-    credits: [
-      { role: '创意 / 企划', name: '先把要讲的事说清楚' },
-      { role: '现场 / 拍摄', name: '小团队，快判断' },
-      { role: '后期 / 交付', name: '一次给齐，多平台适配' },
+    left: ['策略', '企划', '品牌'],
+    right: ['影像', '设计', '现场'],
+    cta: '去作品',
+    ctaHref: '#work',
+    scroll: 'SCROLL',
+  },
+
+  intro: {
+    stats: [
+      { value: '14+', label: '品牌影像作品' },
+      { value: '09+', label: '合作品牌与机构' },
+      { value: '03', label: '服务语言' },
+      { value: '10Y', label: '影像与制作经验' },
+    ],
+    body: 'WXZ STUDIO 常驻首尔，为品牌提供从企划、拍摄到后期的影像服务。我们把画面拍清楚，也让它被记住——广告、品牌内容、零售空间与人物现场，使用同一套视觉语言。',
+    more: '更多关于我们',
+    moreHref: '#about',
+    buttons: [
+      { label: '免费聊聊项目', href: '#contact', primary: true },
+      { label: '常见问题', href: '#faq', primary: false },
+      { label: '合作方评价', href: '#voices', primary: false },
     ],
   },
-  metric: {
-    eyebrow: 'AT A GLANCE',
-    items: MISSION.kpis.map(k => ({ value: k.value, unit: k.unit, label: k.label, note: k.note })),
-  },
-  motion: {
-    eyebrow: 'MOTION STUDIES / 03',
-    title: '设计在动的时候，才被真正看见。',
-    body: '三段界面动态样本。节奏、层级和留白，决定一个品牌被怎样记住。',
-    items: [
-      { src: './assets/motion/work.mp4', poster: './assets/motion/work.jpg', no: '01', title: '作品索引', en: 'WORK INDEX', note: '把大量内容收进清晰的结构' },
-      { src: './assets/motion/product.mp4', poster: './assets/motion/product.jpg', no: '02', title: '产品叙事', en: 'PRODUCT STORY', note: '让信息按顺序被读完' },
-      { src: './assets/motion/vision.mp4', poster: './assets/motion/vision.jpg', no: '03', title: '明暗之间', en: 'LIGHT & DARK', note: '用对比建立节奏与气质' },
-    ],
-  },
+
   work: {
-    eyebrow: 'SELECTED WORK / 06',
-    title: '作品，先说话。',
-    body: '广告影像、品牌内容、零售空间与人物现场。每一件都来自真实合作。',
+    eyebrow: 'PROJEKTE',
+    title: '作品',
+    arrow: '↗',
+    body: '选择分类，快速浏览我们做过的项目。每一件都来自真实合作。',
+    categories: [
+      { id: 'all', label: '全部', count: 6 },
+      { id: 'campaign', label: '广告影像', count: 2 },
+      { id: 'content', label: '品牌内容', count: 2 },
+      { id: 'space', label: '零售空间', count: 1 },
+      { id: 'people', label: '人物现场', count: 1 },
+    ] as { id: WorkCategory; label: string; count: number }[],
     items: [
-      { src: IMAGES.cover, alt: IMAGE_ALTS.cover, title: 'MAKE UP FOR EVER × Joshua', tag: 'BRAND FILM' },
-      { src: IMAGES.beauty, alt: IMAGE_ALTS.beauty, title: 'KERASYS Royal Propolis', tag: 'CAMPAIGN' },
-      { src: IMAGES.editorial, alt: IMAGE_ALTS.editorial, title: 'VITALBEAUTIE', tag: 'CONTENT' },
-      { src: IMAGES.retail, alt: IMAGE_ALTS.retail, title: '新世界免税店 Seoul Moon', tag: 'SPACE' },
-      { src: IMAGES.talent, alt: IMAGE_ALTS.talent, title: 'mooekiss × 金允植', tag: 'ON SET' },
-      { src: IMAGES.process, alt: IMAGE_ALTS.process, title: '从企划到交付', tag: 'PROCESS' },
+      { src: IMAGES.cover, alt: IMAGE_ALTS.cover, title: 'MAKE UP FOR EVER × Joshua', category: 'campaign', categoryLabel: '广告影像' },
+      { src: IMAGES.beauty, alt: IMAGE_ALTS.beauty, title: 'KERASYS Royal Propolis', category: 'campaign', categoryLabel: '广告影像' },
+      { src: IMAGES.editorial, alt: IMAGE_ALTS.editorial, title: 'VITALBEAUTIE 内容系列', category: 'content', categoryLabel: '品牌内容' },
+      { src: IMAGES.retail, alt: IMAGE_ALTS.retail, title: '新世界免税店 Seoul Moon', category: 'space', categoryLabel: '零售空间' },
+      { src: IMAGES.talent, alt: IMAGE_ALTS.talent, title: 'mooekiss × 金允植', category: 'people', categoryLabel: '人物现场' },
+      { src: IMAGES.process, alt: IMAGE_ALTS.process, title: '从企划到交付', category: 'content', categoryLabel: '品牌内容' },
+    ] as { src: string; alt: string; title: string; category: WorkCategory; categoryLabel: string }[],
+    more: '更多作品',
+    archive: '查看 12 页资料',
+  },
+
+  services: {
+    eyebrow: 'LEISTUNGEN',
+    title: 'Alles aus',
+    titleAlt: 'einer Hand.',
+    body: '策略、设计与影像制作在同一个团队里完成。没有层层转包，你直接和真正执行的人沟通。常驻首尔，服务全球客户。',
+    all: '全部服务',
+    allHref: '#contact',
+    items: [
+      { no: '01', title: '广告影像', body: 'TVC、品牌广告片与产品影片。从脚本企划、分镜、拍摄到剪辑调色，一次交付到位。', tags: ['TVC', 'BRAND FILM', 'POST'] },
+      { no: '02', title: '品牌内容', body: '为品牌内容矩阵拍摄可延展的素材，按平台适配画幅、时长与发布节奏。', tags: ['CONTENT', 'SOCIAL', 'TIKTOK'] },
+      { no: '03', title: '品牌视觉设计', body: '品牌识别、电商详情页与社交媒体视觉素材，保持跨媒介的一致语言。', tags: ['IDENTITY', 'E-COMM', 'PRINT'] },
+      { no: '04', title: 'AI 辅助影像', body: '生成式 AI 与实拍结合，用于创意概念、分镜预览与场景延展。', tags: ['AI', 'CONCEPT', 'PREVIS'] },
+      { no: '05', title: '企划与分镜', body: '先把要讲的事定清楚。脚本、分镜、拍摄清单与现场执行方案一次给齐。', tags: ['IDEA', 'STORYBOARD', 'PLAN'] },
+      { no: '06', title: '现场拍摄', body: '小规模精干团队，快速布光与现场判断，适合时间窗口紧的品牌项目。', tags: ['ON SET', 'LIGHTING', 'CREW'] },
+      { no: '07', title: '剪辑与调色', body: '剪辑、调色、字幕与多平台画幅适配，输出规格按投放渠道整理。', tags: ['EDIT', 'COLOR', 'DELIVERY'] },
+      { no: '08', title: '影像顾问与交付', body: '从素材归档到使用授权，把交付范围与版权边界在合作前明确。', tags: ['ARCHIVE', 'RIGHTS', 'SLA'] },
     ],
   },
-  capabilities: {
-    eyebrow: 'CAPABILITIES / 04',
-    title: '一套语言，贯穿所有画面。',
-    items: CAPABILITIES.items.map(item => ({ no: item.no, title: item.title, body: item.body, tags: [...item.tags] })),
+
+  quick: {
+    eyebrow: 'KOSTENLOSER ENTWURF',
+    title: '先把项目聊清楚，再开始。',
+    body: '告诉我们你是谁、要拍什么、希望什么时候上线。我们会在 1 个工作日内回复，先给出可执行的判断。',
+    cta: '免费聊聊项目',
+    ctaHref: 'mailto:wxzstudio414@gmail.com',
+    steps: [
+      { no: '01', title: '留下项目信息', body: '品牌、内容类型、预算范围与时间。约 2 分钟。' },
+      { no: '02', title: '1 个工作日内回复', body: '我们先判断可行性，再给出初步方向。' },
+      { no: '03', title: '再决定是否合作', body: '沟通清楚后再谈执行，不急着下结论。' },
+    ],
   },
+
+  about: {
+    eyebrow: 'ÜBER UNS',
+    title: 'Wir gestalten',
+    titleAlt: 'digitale Zukunft.',
+    body: 'WXZ STUDIO 把创意判断和制作执行放在同一个团队里。从一支广告到一组社媒素材，我们关注画面是否清楚、是否一致，以及是否真的被记住。',
+    specialtyEyebrow: 'SPEZIALGEBIET',
+    specialtyTitle: '动态影像。',
+    specialtyBody: '界面动态、产品叙事与明暗节奏。下面三支片段来自我们收集的动效样本，用来说明节奏与层级如何影响品牌印象。',
+    closing: '我们用影像建立识别，也用节奏和排版让它变得可记忆。广告、品牌内容与现场拍摄，都可以从同一套语言出发。',
+    stats: [
+      { label: 'Erfahrung', value: '10J' },
+      { label: 'Identities', value: '14+' },
+      { label: 'Websites', value: '09+' },
+      { label: 'Projekte', value: '24H' },
+    ],
+    toolsLabel: 'WERKZEUGE',
+    tools: ['Plus Jakarta Sans', 'Inter', 'JetBrains Mono', 'React', 'Vite', 'Tailwind', 'GSAP', 'Figma', 'Photoshop', 'Lightroom', 'Premiere', 'DaVinci Resolve'],
+    motion: [
+      { src: './assets/motion/work.mp4', poster: './assets/motion/work.jpg', no: '01', title: '作品索引', note: '把大量内容收进清晰的结构' },
+      { src: './assets/motion/product.mp4', poster: './assets/motion/product.jpg', no: '02', title: '产品叙事', note: '让信息按顺序被读完' },
+      { src: './assets/motion/vision.mp4', poster: './assets/motion/vision.jpg', no: '03', title: '明暗之间', note: '用对比建立节奏与气质' },
+    ],
+  },
+
+  voices: {
+    eyebrow: 'KUNDENSTIMMEN',
+    title: '合作方评价',
+    rating: '5,0 · 合作角色示例',
+    disclaimer: '以下评价为合作角色示例，非真实人物署名。',
+    items: [
+      { quote: '他们把产品讲清楚了，同时画面留得住。我们不需要再解释一遍品牌想说什么。', name: '国际美妆品牌', role: '市场负责人' },
+      { quote: '从分镜到交付节奏很稳，跨平台的素材一次给齐，我们内部协同省了很多时间。', name: '零售集团', role: '品牌视觉负责人' },
+      { quote: '现场团队很小，但判断很准。文旅项目的时间窗口紧，他们没有让我们等。', name: '文旅推介项目', role: '制片统筹' },
+    ],
+  },
+
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Alles was du',
+    titleAlt: 'wissen musst',
+    body: '关于合作方式、周期与交付，我们把它说清楚。',
+    contact: '还有问题？',
+    contactCta: '现在联系',
+    items: [
+      { q: '一次品牌影像项目大概需要多久？', a: '常规广告或品牌内容从企划到交付约 2–3 周；涉及多场景、多平台批量素材的项目通常为 4–8 周。具体周期在第一次沟通后确定。' },
+      { q: '可以只拍不剪，或者只做后期吗？', a: '可以。我们可以按项目阶段参与，也可以覆盖全流程。报价会按实际范围拆分，不捆绑不需要的服务。' },
+      { q: '你们在哪些城市可以做项目？', a: '常驻首尔，可承接中国、日本与亚太地区的拍摄项目。远程协作的品牌内容也可按线上流程完成。' },
+      { q: '交付包含哪些格式？', a: '按投放渠道整理主文件、社媒画幅、字幕版本与源文件归档。版权与使用权范围在合作前写清楚。' },
+      { q: '拍摄前需要提供什么？', a: '品牌资料、产品信息、目标平台与期望时间。若还没有完整脚本，我们会先帮你把要讲的事定下来。' },
+      { q: '如何开始合作？', a: '先发邮件或微信说明项目目标、内容类型、预算范围和时间。通常 1 个工作日内回复。' },
+    ],
+  },
+
   contact: {
-    eyebrow: 'START A PROJECT',
-    lines: ['frame', 'your', 'brand.'],
-    body: '告诉我们项目目标、所需内容、预算范围与预期时间。通常 1 个工作日内回复。',
+    eyebrow: 'GET IN TOUCH!',
+    title: '准备好开始了吗？',
+    body: '告诉我们你的项目目标、所需内容、预算范围与预期时间。',
     emailLabel: 'PARTNERSHIP DESK',
     email: COMPANY.email,
     wechatLabel: 'WECHAT',
@@ -71,7 +164,30 @@ export const SITE = {
     languages: COMPANY.languages,
     copy: '复制邮箱',
     copied: '已复制',
-    backToDeck: '查看 12 页资料',
-    footer: '© 2026 WXZ STUDIO',
+    message: '发邮件聊聊',
+    schedule: '复制微信',
+    step1: '第 1 步 · 联系',
+    step2: '第 2 步 · 项目信息',
+    next: '下一步',
+  },
+
+  footer: {
+    brand: 'WXZ STUDIO',
+    tagline: '把画面拍得清楚，也让它被记住。',
+    columns: [
+      { title: '导航', links: [
+        { label: '作品', href: '#work' },
+        { label: '服务', href: '#services' },
+        { label: '关于', href: '#about' },
+        { label: '联系', href: '#contact' },
+      ] },
+      { title: '更多', links: [
+        { label: '12 页资料', href: './deck.html' },
+        { label: '合作方评价', href: '#voices' },
+        { label: '常见问题', href: '#faq' },
+      ] },
+    ],
+    copyright: '© 2026 WXZ STUDIO',
+    seoul: 'SEOUL · GLOBAL CLIENTS',
   },
 } as const
