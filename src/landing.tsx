@@ -44,7 +44,7 @@ function Hero() {
       <div className="hero-side hero-side-left mono">
         {h.left.map(t => <span key={t}>{t}</span>)}
       </div>
-      <div className="hero-mark" aria-label={SITE.brand}>{SITE.wordmark}</div>
+      <img className="hero-mark" src={SITE.logo} alt={SITE.brand} />
       <div className="hero-side hero-side-right mono">
         {h.right.map(t => <span key={t}>{t}</span>)}
       </div>

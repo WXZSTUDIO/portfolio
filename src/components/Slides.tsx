@@ -99,7 +99,7 @@ export function ProcessSlide() {
       <SlideHead no="03 / 12" kicker={PROCESS.titleEn} title={PROCESS.title} />
       <div className="flex-1 min-h-0 flex flex-col md:flex-row gap-4 md:gap-6">
         <div className="w-full md:w-[44%] plate relative min-h-[180px] md:min-h-0">
-          <img src={IMAGES.process} alt={IMAGE_ALTS.process} className="w-full h-full object-cover" />
+          <img src={IMAGES.talent} alt={IMAGE_ALTS.talent} className="w-full h-full object-cover" />
           <span className="absolute bottom-3 left-3 font-mono text-[9px] tracking-widest text-stone bg-charcoal/70 px-2 py-1 rounded-badge caption">
             {PROCESS.caption}
           </span>

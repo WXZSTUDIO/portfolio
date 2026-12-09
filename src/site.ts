@@ -7,7 +7,7 @@ export type WorkCategory = 'all' | 'campaign' | 'content' | 'space' | 'people'
 
 export const SITE = {
   brand: COMPANY.name,
-  wordmark: 'wxz',
+  logo: './assets/logo-white.png',
   nav: [
     { label: '作品', href: '#work' },
     { label: '服务', href: '#services' },
@@ -49,9 +49,9 @@ export const SITE = {
     arrow: '↗',
     body: '选择分类，快速浏览我们做过的项目。每一件都来自真实合作。',
     categories: [
-      { id: 'all', label: '全部', count: 6 },
+      { id: 'all', label: '全部', count: 5 },
       { id: 'campaign', label: '广告影像', count: 2 },
-      { id: 'content', label: '品牌内容', count: 2 },
+      { id: 'content', label: '品牌内容', count: 1 },
       { id: 'space', label: '零售空间', count: 1 },
       { id: 'people', label: '人物现场', count: 1 },
     ] as { id: WorkCategory; label: string; count: number }[],
@@ -61,7 +61,6 @@ export const SITE = {
       { src: IMAGES.editorial, alt: IMAGE_ALTS.editorial, title: 'VITALBEAUTIE 内容系列', category: 'content', categoryLabel: '品牌内容' },
       { src: IMAGES.retail, alt: IMAGE_ALTS.retail, title: '新世界免税店 Seoul Moon', category: 'space', categoryLabel: '零售空间' },
       { src: IMAGES.talent, alt: IMAGE_ALTS.talent, title: 'mooekiss × 金允植', category: 'people', categoryLabel: '人物现场' },
-      { src: IMAGES.process, alt: IMAGE_ALTS.process, title: '从企划到交付', category: 'content', categoryLabel: '品牌内容' },
     ] as { src: string; alt: string; title: string; category: WorkCategory; categoryLabel: string }[],
     more: '更多作品',
     archive: '查看 12 页资料',

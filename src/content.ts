@@ -17,7 +17,6 @@ export const COMPANY = {
 
 export const IMAGES = {
   cover: './assets/cover-campaign.webp',
-  process: './assets/studio-process.webp',
   beauty: './assets/spotlight-beauty.webp',
   editorial: './assets/spotlight-editorial.webp',
   retail: './assets/spotlight-retail.webp',
@@ -26,7 +25,6 @@ export const IMAGES = {
 
 export const IMAGE_ALTS = {
   cover: 'MAKE UP FOR EVER × Joshua 品牌大使影像，首尔摄影棚拍摄',
-  process: '拍摄现场场记板，代表从企划到交付的制作流程',
   beauty: 'KERASYS Royal Propolis 洗护产品广告影像',
   editorial: 'VITALBEAUTIE 品牌内容系列影像',
   retail: '新世界免税店 Seoul Moon 零售空间影像',

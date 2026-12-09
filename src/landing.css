@@ -64,8 +64,7 @@ img, video { display: block; }
 .hero-side-left { align-self: center; justify-self: start; }
 .hero-side-right { align-self: center; justify-self: end; text-align: right; }
 .hero-mark {
-  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(92px, 14vw, 210px);
-  letter-spacing: -.16em; line-height: .8; text-transform: lowercase; padding-right: .16em;
+  display: block; width: clamp(280px, 54vw, 700px); height: auto; justify-self: center;
 }
 .hero-cta { position: absolute; right: 4vw; bottom: 92px; }
 .hero-scroll {
@@ -102,6 +101,9 @@ img, video { display: block; }
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px 24px; }
 .work-card { margin: 0; min-width: 0; }
 .work-image { aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; background: var(--surface); }
+/* odd item count: let the last card span both columns so the grid never ends half-empty */
+.work-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.work-card:last-child:nth-child(odd) .work-image { aspect-ratio: 3/1; }
 .work-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .work-card:hover .work-image img { transform: scale(1.035); }
 .work-caption { display: flex; align-items: center; gap: 14px; padding-top: 16px; }
@@ -222,7 +224,7 @@ img, video { display: block; }
   .nav-center { display: none; }
   .lang { display: none; }
   .hero { grid-template-columns: 1fr; padding: 100px 20px 80px; align-content: center; gap: 38px; }
-  .hero-mark { justify-self: center; font-size: clamp(84px, 23vw, 140px); }
+  .hero-mark { justify-self: center; width: min(84vw, 420px); }
   .hero-side { align-self: auto; justify-self: center; text-align: center !important; }
   .hero-cta { right: 20px; bottom: 80px; }
   .intro, .section { padding: 72px 20px; }
@@ -230,6 +232,7 @@ img, video { display: block; }
   .intro-main { grid-template-columns: 1fr; gap: 18px; }
   .work-head { grid-template-columns: 1fr; gap: 20px; }
   .work-grid, .voice-grid, .motion-grid { grid-template-columns: 1fr; }
+  .work-card:last-child:nth-child(odd) .work-image { aspect-ratio: 16/10; }
   .service-row { grid-template-columns: 42px 1fr 42px; gap: 12px; padding: 28px 0; }
   .service-row h3 { font-size: 26px; }
   .quick-steps { grid-template-columns: 1fr; }
