@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUpRight, Check, Copy, Minus, Plus } from 'lucide-react'
 import { SITE, type WorkCategory } from './site'
 
@@ -179,45 +179,6 @@ function QuickStart() {
   )
 }
 
-function MotionCards() {
-  const s = SITE.about
-  const refs = useRef<(HTMLVideoElement | null)[]>([])
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    refs.current.forEach(v => {
-      if (!v) return
-      if (reduced) { v.pause(); return }
-      v.play().catch(() => {})
-    })
-  }, [])
-  return (
-    <div className="motion-grid">
-      {s.motion.map((m, i) => (
-        <article className="motion-card" key={m.no}>
-          <div className="motion-frame">
-            <video
-              ref={el => { refs.current[i] = el }}
-              src={m.src}
-              poster={m.poster}
-              muted
-              loop
-              playsInline
-              autoPlay
-              preload="metadata"
-              aria-label={`${m.title} 动态影像`}
-            />
-            <span className="mono motion-no">{m.no} / 03</span>
-          </div>
-          <div className="motion-meta">
-            <strong>{m.title}</strong>
-            <span>{m.note}</span>
-          </div>
-        </article>
-      ))}
-    </div>
-  )
-}
-
 function About() {
   const s = SITE.about
   return (
@@ -228,12 +189,6 @@ function About() {
       </div>
       <div className="about-card about-body">
         <p>{s.body}</p>
-      </div>
-      <div className="about-card about-specialty">
-        <div className="mono eyebrow">{s.specialtyEyebrow}</div>
-        <h3>{s.specialtyTitle}</h3>
-        <p>{s.specialtyBody}</p>
-        <MotionCards />
       </div>
       <div className="about-card about-closing">
         <p>{s.closing}</p>
@@ -256,27 +211,25 @@ function About() {
   )
 }
 
-function Voices() {
-  const s = SITE.voices
+function BrandWall() {
+  const s = SITE.brandWall
+  const items = [...s.items, ...s.items]
   return (
-    <section className="section voices" id="voices" data-reveal>
-      <div className="voices-head">
-        <div>
-          <div className="mono eyebrow">{s.eyebrow}</div>
-          <h2 className="display-title">{s.title}</h2>
+    <section className="brandwall" aria-label="合作品牌">
+      <div className="brandwall-head">
+        <span className="mono eyebrow">{s.eyebrow}</span>
+        <span className="mono brandwall-note">{s.note}</span>
+      </div>
+      <div className="brandwall-viewport">
+        <div className="brandwall-track">
+          {items.map((b, i) => (
+            <span className="brandwall-item" key={`${b}-${i}`} aria-hidden={i >= s.items.length}>
+              {b}
+              <i className="brandwall-dot" aria-hidden="true" />
+            </span>
+          ))}
         </div>
-        <div className="mono rating">{s.rating}</div>
       </div>
-      <div className="voice-grid">
-        {s.items.map(v => (
-          <article className="voice-card" key={v.name}>
-            <div className="mono stars">★★★★★</div>
-            <blockquote>“{v.quote}”</blockquote>
-            <div className="voice-person"><strong>{v.name}</strong><span>{v.role}</span></div>
-          </article>
-        ))}
-      </div>
-      <p className="mono disclaimer">{s.disclaimer}</p>
     </section>
   )
 }
@@ -393,10 +346,10 @@ export default function Landing() {
         <Hero />
         <Intro />
         <WorkSection />
+        <BrandWall />
         <Services />
         <QuickStart />
         <About />
-        <Voices />
         <Faq />
         <Contact />
       </main>

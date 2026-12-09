@@ -39,12 +39,11 @@ export const SITE = {
     buttons: [
       { label: '免费聊聊项目', href: '#contact', primary: true },
       { label: '常见问题', href: '#faq', primary: false },
-      { label: '合作方评价', href: '#voices', primary: false },
     ],
   },
 
   work: {
-    eyebrow: 'PROJEKTE',
+    eyebrow: 'PROJECTS',
     title: '作品',
     arrow: '↗',
     body: '选择分类，快速浏览我们做过的项目。每一件都来自真实合作。',
@@ -67,9 +66,9 @@ export const SITE = {
   },
 
   services: {
-    eyebrow: 'LEISTUNGEN',
-    title: 'Alles aus',
-    titleAlt: 'einer Hand.',
+    eyebrow: 'SERVICES',
+    title: 'Everything',
+    titleAlt: 'under one roof.',
     body: '策略、设计与影像制作在同一个团队里完成。没有层层转包，你直接和真正执行的人沟通。常驻首尔，服务全球客户。',
     all: '全部服务',
     allHref: '#contact',
@@ -86,7 +85,7 @@ export const SITE = {
   },
 
   quick: {
-    eyebrow: 'KOSTENLOSER ENTWURF',
+    eyebrow: 'FREE PROJECT BRIEF',
     title: '先把项目聊清楚，再开始。',
     body: '告诉我们你是谁、要拍什么、希望什么时候上线。我们会在 1 个工作日内回复，先给出可执行的判断。',
     cta: '免费聊聊项目',
@@ -99,45 +98,31 @@ export const SITE = {
   },
 
   about: {
-    eyebrow: 'ÜBER UNS',
-    title: 'Wir gestalten',
-    titleAlt: 'digitale Zukunft.',
+    eyebrow: 'ABOUT US',
+    title: 'We shape',
+    titleAlt: 'visual stories.',
     body: 'WXZ STUDIO 把创意判断和制作执行放在同一个团队里。从一支广告到一组社媒素材，我们关注画面是否清楚、是否一致，以及是否真的被记住。',
-    specialtyEyebrow: 'SPEZIALGEBIET',
-    specialtyTitle: '动态影像。',
-    specialtyBody: '界面动态、产品叙事与明暗节奏。下面三支片段来自我们收集的动效样本，用来说明节奏与层级如何影响品牌印象。',
     closing: '我们用影像建立识别，也用节奏和排版让它变得可记忆。广告、品牌内容与现场拍摄，都可以从同一套语言出发。',
     stats: [
-      { label: 'Erfahrung', value: '10J' },
-      { label: 'Identities', value: '14+' },
-      { label: 'Websites', value: '09+' },
-      { label: 'Projekte', value: '24H' },
+      { label: 'Experience', value: '10Y' },
+      { label: 'Brands', value: '14+' },
+      { label: 'Projects', value: '09+' },
+      { label: 'Reply time', value: '24H' },
     ],
-    toolsLabel: 'WERKZEUGE',
+    toolsLabel: 'TOOLS',
     tools: ['Plus Jakarta Sans', 'Inter', 'JetBrains Mono', 'React', 'Vite', 'Tailwind', 'GSAP', 'Figma', 'Photoshop', 'Lightroom', 'Premiere', 'DaVinci Resolve'],
-    motion: [
-      { src: './assets/motion/work.mp4', poster: './assets/motion/work.jpg', no: '01', title: '作品索引', note: '把大量内容收进清晰的结构' },
-      { src: './assets/motion/product.mp4', poster: './assets/motion/product.jpg', no: '02', title: '产品叙事', note: '让信息按顺序被读完' },
-      { src: './assets/motion/vision.mp4', poster: './assets/motion/vision.jpg', no: '03', title: '明暗之间', note: '用对比建立节奏与气质' },
-    ],
   },
 
-  voices: {
-    eyebrow: 'KUNDENSTIMMEN',
-    title: '合作方评价',
-    rating: '5,0 · 合作角色示例',
-    disclaimer: '以下评价为合作角色示例，非真实人物署名。',
-    items: [
-      { quote: '他们把产品讲清楚了，同时画面留得住。我们不需要再解释一遍品牌想说什么。', name: '国际美妆品牌', role: '市场负责人' },
-      { quote: '从分镜到交付节奏很稳，跨平台的素材一次给齐，我们内部协同省了很多时间。', name: '零售集团', role: '品牌视觉负责人' },
-      { quote: '现场团队很小，但判断很准。文旅项目的时间窗口紧，他们没有让我们等。', name: '文旅推介项目', role: '制片统筹' },
-    ],
+  brandWall: {
+    eyebrow: 'CLIENTS',
+    note: '合作与服务过的品牌',
+    items: ['MAKE UP FOR EVER', 'KERASYS', 'VITALBEAUTIE', 'SHINSEGAE', 'mooekiss', 'Samyang', 'Buldak', 'Hwahae', 'HY'],
   },
 
   faq: {
     eyebrow: 'FAQ',
-    title: 'Alles was du',
-    titleAlt: 'wissen musst',
+    title: 'Everything you',
+    titleAlt: 'need to know',
     body: '关于合作方式、周期与交付，我们把它说清楚。',
     contact: '还有问题？',
     contactCta: '现在联系',
@@ -182,7 +167,6 @@ export const SITE = {
       ] },
       { title: '更多', links: [
         { label: '12 页资料', href: './deck.html' },
-        { label: '合作方评价', href: '#voices' },
         { label: '常见问题', href: '#faq' },
       ] },
     ],
