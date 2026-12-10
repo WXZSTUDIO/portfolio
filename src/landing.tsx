@@ -37,19 +37,158 @@ function TopNav() {
   )
 }
 
+/* ------------------------------------------------------------------ *
+ * Liquid-glass wordmark
+ *
+ * One <text> per letter, laid out with measured widths so w / x / z never
+ * touch. Every visual layer re-uses the exact same glyph geometry; the
+ * glow is drawn by SVG stroke on the glyph OUTLINE, not by stacked copies
+ * of the whole word. A dash pattern with a 2000u period is animated by
+ * exactly one period (stroke-dashoffset 0 → -2000), so the light band
+ * travels along the contour and loops with no seam.
+ * ------------------------------------------------------------------ */
+const CHARS = SITE.wordmark.split('')
+const LAP = 5.2 // seconds per seamless lap (4s–6s band)
+
+function GlyphSet({ className, filter }: { className: string; filter?: string }) {
+  return (
+    <g className={`lg-set ${className}`} filter={filter}>
+      {CHARS.map((ch, i) => (
+        <text
+          key={ch}
+          className="lg-glyph"
+          data-ch={ch}
+          y={250}
+          textAnchor="start"
+          // Stagger each glyph by 1/3 of a lap: the beam relays w → x → z.
+          style={{ animationDelay: `${(-i * LAP) / CHARS.length}s` }}
+        >{ch}</text>
+      ))}
+    </g>
+  )
+}
+
+function LiquidMark() {
+  const svgRef = useRef<SVGSVGElement>(null)
+
+  // Measure the real glyph advances once Raleway is ready, then place the
+  // three letters with an even, positive gap and centre the whole group.
+  useEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return
+    let cancelled = false
+    const layout = () => {
+      if (cancelled) return
+      const probe = (ch: string) =>
+        svg.querySelector<SVGTextElement>(`.lg-body .lg-glyph[data-ch="${ch}"]`)
+      const widths = CHARS.map(ch => {
+        const node = probe(ch)
+        return node ? node.getComputedTextLength() : 210
+      })
+      const gap = 54
+      const total = widths.reduce((a, b) => a + b, 0) + gap * (CHARS.length - 1)
+      let x = (1000 - total) / 2
+      const xs = widths.map(w => { const at = x; x += w + gap; return at })
+      svg.querySelectorAll<SVGTextElement>('.lg-glyph[data-ch]').forEach(node => {
+        const i = CHARS.indexOf(node.getAttribute('data-ch') || '')
+        if (i >= 0) node.setAttribute('x', xs[i].toFixed(2))
+      })
+      svg.classList.add('is-ready')
+    }
+    document.fonts.ready.then(layout)
+    const fallback = window.setTimeout(layout, 900)
+    return () => { cancelled = true; window.clearTimeout(fallback) }
+  }, [])
+
+  return (
+    <svg className="lg-svg" viewBox="0 0 1000 400" ref={svgRef} aria-hidden="true">
+      <defs>
+        {/* Flow palette. All three stops read CSS variables → easy to retune. */}
+        <linearGradient id="lg-flow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+          <stop offset="0" style={{ stopColor: 'var(--lg-cyan)' }} />
+          <stop offset=".20" style={{ stopColor: 'var(--lg-emerald)' }} />
+          <stop offset=".42" style={{ stopColor: 'var(--lg-amber)' }} />
+          <stop offset=".62" style={{ stopColor: 'var(--lg-cyan)' }} />
+          <stop offset=".82" style={{ stopColor: 'var(--lg-emerald)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--lg-cyan)' }} />
+        </linearGradient>
+
+        {/* Glass body: bright top edge, deep translucent core, warm bottom bounce. */}
+        <linearGradient id="lg-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style={{ stopColor: '#ffffff', stopOpacity: .22 }} />
+          <stop offset=".22" style={{ stopColor: 'var(--lg-cyan)', stopOpacity: .12 }} />
+          <stop offset=".52" style={{ stopColor: '#0a1224', stopOpacity: .82 }} />
+          <stop offset=".78" style={{ stopColor: 'var(--lg-amber)', stopOpacity: .09 }} />
+          <stop offset="1" style={{ stopColor: '#ffffff', stopOpacity: .14 }} />
+        </linearGradient>
+
+        {/* Narrow diagonal specular stripe. */}
+        <linearGradient id="lg-sheen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
+          <stop offset=".34" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
+          <stop offset=".44" style={{ stopColor: '#ffffff', stopOpacity: .6 }} />
+          <stop offset=".50" style={{ stopColor: '#ffffff', stopOpacity: .12 }} />
+          <stop offset=".58" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
+          <stop offset="1" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
+        </linearGradient>
+
+        {/* Inset glow: top + bottom inner light. */}
+        <linearGradient id="lg-inset" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={{ stopColor: '#ffffff', stopOpacity: .3 }} />
+          <stop offset=".18" style={{ stopColor: '#ffffff', stopOpacity: .07 }} />
+          <stop offset=".45" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
+          <stop offset=".86" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
+          <stop offset="1" style={{ stopColor: '#d2f0ff', stopOpacity: .18 }} />
+        </linearGradient>
+
+        {/* Three stacked gaussian blurs → soft ambient bloom around the beam. */}
+        <filter id="lg-bloom" x="-70%" y="-70%" width="240%" height="240%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="26" result="b1" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="b2" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b3" />
+          <feMerge>
+            <feMergeNode in="b1" />
+            <feMergeNode in="b2" />
+            <feMergeNode in="b3" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      {/* 1. constant, very soft coloured contour so the glass never looks flat */}
+      <GlyphSet className="lg-ambient" />
+      {/* 2. the flowing beam + its multi-blur halo */}
+      <GlyphSet className="lg-bloom" filter="url(#lg-bloom)" />
+      {/* 3. liquid-glass body */}
+      <GlyphSet className="lg-body" />
+      {/* 4. light bleeding through the glass → faint internal refraction */}
+      <GlyphSet className="lg-refract" />
+      {/* 5. clean static outline / flow track */}
+      <GlyphSet className="lg-track" />
+      {/* 6. white-hot beam core */}
+      <GlyphSet className="lg-beam-core" />
+      {/* 7. specular highlight, inset glow, crisp rim */}
+      <GlyphSet className="lg-sheen" />
+      <GlyphSet className="lg-inset" />
+      <GlyphSet className="lg-rim" />
+    </svg>
+  )
+}
+
 function Hero() {
   const h = SITE.hero
   const zoneRef = useRef<HTMLDivElement>(null)
+  const scaleRef = useRef<HTMLDivElement>(null)
   const markRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const zone = zoneRef.current
-    const mark = markRef.current
-    if (!zone || !mark) return
+    const scaleEl = scaleRef.current
+    if (!zone || !scaleEl) return
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) {
-      mark.style.transform = 'translate3d(0,0,0) scale(1)'
+      scaleEl.style.transform = 'translate3d(0,0,0) scale(1)'
       return
     }
 
@@ -57,17 +196,13 @@ function Hero() {
     const render = () => {
       raf = 0
       const rect = zone.getBoundingClientRect()
-      // travel = tall outer region minus the one sticky viewport
       const travel = Math.max(1, rect.height - window.innerHeight)
       const p = Math.min(1, Math.max(0, -rect.top / travel))
-      const eased = p * p * (3 - 2 * p) // smoothstep: shrinks across the whole scroll
-      // Only transform changes → compositor-only, no layout/reflow, 60fps.
-      // font-size is never touched.
-      mark.style.transform = `translate3d(0,0,0) scale(${(1 - eased * 0.78).toFixed(4)})`
-      // Scroll progress drives the holographic gradient + refraction halo.
+      const eased = p * p * (3 - 2 * p) // smoothstep
+      // transform only → compositor, no reflow. Hover scale lives on a
+      // separate nested node so the two transforms never overwrite.
+      scaleEl.style.transform = `translate3d(0,0,0) scale(${(1 - eased * 0.78).toFixed(4)})`
       zone.style.setProperty('--p', p.toFixed(4))
-      zone.style.setProperty('--flow', `${(p * 260).toFixed(2)}%`)
-      zone.style.setProperty('--hue', `${(p * 220).toFixed(1)}deg`)
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(render) }
     render()
@@ -80,22 +215,41 @@ function Hero() {
     }
   }, [])
 
-  const word = SITE.wordmark
+  // Hover: change playbackRate instead of animation-duration → the beam
+  // speeds up continuously with no phase jump or restart.
+  useEffect(() => {
+    const mark = markRef.current
+    if (!mark || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const setRate = (rate: number) => {
+      mark.querySelectorAll<SVGTextElement>('.lg-glyph').forEach(node => {
+        node.getAnimations().forEach(a => { a.playbackRate = rate })
+      })
+    }
+    const enter = () => setRate(1.7)
+    const leave = () => setRate(1)
+    mark.addEventListener('pointerenter', enter)
+    mark.addEventListener('pointerleave', leave)
+    return () => {
+      mark.removeEventListener('pointerenter', enter)
+      mark.removeEventListener('pointerleave', leave)
+    }
+  }, [])
+
   return (
-    // Outer tall region: the scroll distance that drives the effect.
     <div className="hero-zone" id="top" ref={zoneRef}>
-      {/* Inner sticky layer: the letters stay pinned at the screen centre. */}
       <header className="hero">
         <div className="hero-side hero-side-left mono hero-chrome">
           {h.left.map(t => <span key={t}>{t}</span>)}
         </div>
 
         <div className="hero-mark" ref={markRef} role="img" aria-label={`${SITE.brand} wordmark`}>
-          <span className="mark-layer mark-halo" aria-hidden="true">{word}</span>
-          <span className="mark-layer mark-refract" aria-hidden="true">{word}</span>
-          <span className="mark-layer mark-glass" aria-hidden="true">{word}</span>
-          <span className="mark-layer mark-sheen" aria-hidden="true">{word}</span>
-          <span className="mark-layer mark-rim" aria-hidden="true">{word}</span>
+          <div className="mark-scale" ref={scaleRef}>
+            <div className="mark-frame">
+              <div className="lg-aura" aria-hidden="true" />
+              <div className="lg-plate" aria-hidden="true" />
+              <LiquidMark />
+            </div>
+          </div>
         </div>
 
         <div className="hero-side hero-side-right mono hero-chrome">
