@@ -11,13 +11,10 @@
   --line: #262626;
   --blue: #1b32ff;
 
-  /* Neon edge-glow palette — change these to retune the colour sweep */
-  --lg-violet: #A24BFF;    /* 左端紫调（参考图） */
-  --lg-cyan: #00D2FF;      /* 青蓝 */
-  --lg-amber: #FFB800;     /* 暖金 / 琥珀 */
-  --lg-emerald: #10B981;   /* 荧光绿 / 翠绿 */
-  --lg-lap: 5.2s;          /* one seamless lap, 4s-6s */
-  --lg-dash: 1200 800;     /* wave width + gap = 2000u = one exact period */
+  /* Wordmark: black fill, white outline. Retune here in one place. */
+  --wm-fill: #000000;
+  --wm-stroke: #FFFFFF;
+  --wm-stroke-w: 2.6px;
 }
 
 * { box-sizing: border-box; }
@@ -64,14 +61,13 @@ img, video { display: block; }
 .pill-blue:hover { background: #2b41ff; }
 .pill-dark { background: var(--surface-2); border-color: transparent; color: #b8b8b8; padding: 7px 12px; font-size: 10px; }
 
-/* ---------- hero: neon-outline wordmark + foggy edge glow ---------- */
+/* ---------- hero: black wordmark, white outline ---------- */
 /*
   1. .hero-zone   = tall outer scroll region
   2. .hero        = sticky inner layer, pinned to the viewport
   3. .mark-scale  = JS scroll-driven transform: scale() ONLY
-  4. .mark-frame  = hover elastic scale (separate node, no transform clash)
-  5. .lg-svg      = one <text> per letter; only the STROKE is painted, so
-                    the letters stay hollow and the background stays black.
+  4. .lg-svg      = one <text> per letter: black fill + clean white stroke.
+                    No glow, no gradient, no animation, no container.
 */
 .hero-zone {
   --p: 0;
@@ -92,91 +88,29 @@ img, video { display: block; }
 .hero-side-right { align-self: center; justify-self: end; text-align: right; }
 
 .hero-mark {
-  --lg-boost: 0;
   position: relative; justify-self: center;
   width: min(78vw, 1000px); min-width: 0;
-  isolation: isolate;
-  cursor: default;
   user-select: none;
 }
-.hero-mark:hover { --lg-boost: 1; }
 .mark-scale {
   transform: translate3d(0,0,0) scale(1);
   transform-origin: 50% 50%;
   will-change: transform;
 }
-.mark-frame {
-  position: relative;
-  transform: scale(1);
-  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1);
-}
-.hero-mark:hover .mark-frame { transform: scale(1.028); }
-
 .lg-svg {
-  position: relative; z-index: 1;
   display: block; width: 100%; height: auto;
-  overflow: visible;               /* let the fog escape the viewBox */
   opacity: 0; transition: opacity .6s ease;
 }
 .lg-svg.is-ready { opacity: 1; }
-.lg-set { fill: none; }             /* hollow letters, pure black interiors */
 .lg-glyph {
   font-family: 'Raleway', sans-serif;
   font-weight: 700;
   font-size: 450px;
+  fill: var(--wm-fill);
+  stroke: var(--wm-stroke);
+  stroke-width: var(--wm-stroke-w);
   stroke-linejoin: miter;
   stroke-linecap: round;
-}
-
-/* Only the soft brightness wave is animated. Its dash period is 2000u and
-   the offset travels exactly one period per lap => frame 0 == frame 100%. */
-.lg-band .lg-glyph {
-  stroke-dasharray: var(--lg-dash);
-  animation: lgEdgeFlow var(--lg-lap) linear infinite;
-  will-change: stroke-dashoffset;
-}
-@keyframes lgEdgeFlow {
-  from { stroke-dashoffset: 0; }
-  to   { stroke-dashoffset: -2000; }
-}
-
-/* 1. wide fog: the main ambient bloom, evenly spread along the contour */
-.lg-fog {
-  stroke: url(#lg-flow); stroke-width: 42;
-  filter: blur(58px);
-  mix-blend-mode: screen;
-  opacity: calc(.48 + var(--lg-boost) * .14);
-  transition: opacity .45s ease;
-}
-/* 2. mid glow */
-.lg-glow {
-  stroke: url(#lg-flow); stroke-width: 14;
-  filter: blur(20px);
-  mix-blend-mode: screen;
-  opacity: calc(.55 + var(--lg-boost) * .16);
-  transition: opacity .45s ease;
-}
-/* 3. tight glow hugging the outline */
-.lg-near {
-  stroke: url(#lg-flow); stroke-width: 6;
-  filter: blur(6px);
-  mix-blend-mode: screen;
-  opacity: calc(.5 + var(--lg-boost) * .14);
-  transition: opacity .45s ease;
-}
-/* 4. wide, soft brightness wave travelling along the edge */
-.lg-band {
-  stroke: url(#lg-flow); stroke-width: 12;
-  filter: blur(11px);
-  mix-blend-mode: screen;
-  opacity: calc(.26 + var(--lg-boost) * .12);
-}
-/* 5. thin hollow outline - deliberately dim, so the glow reads as fog,
-      not as a bright neon tube */
-.lg-line {
-  stroke: url(#lg-flow); stroke-width: 1.8;
-  opacity: calc(.7 + var(--lg-boost) * .16);
-  transition: opacity .45s ease;
 }
 .hero-cta { position: absolute; right: 4vw; bottom: 92px; }
 .hero-scroll {
@@ -334,10 +268,6 @@ img, video { display: block; }
   .lang { display: none; }
   .hero { grid-template-columns: 1fr; padding: 96px 20px; align-content: center; gap: 34px; }
   .hero-mark { justify-self: center; width: min(94vw, 620px); }
-  .lg-fog { filter: blur(34px); }
-  .lg-glow { filter: blur(14px); }
-  .lg-near { filter: blur(5px); }
-  .lg-band { filter: blur(8px); }
   .hero-side { align-self: auto; justify-self: center; text-align: center !important; }
   .hero-cta { right: 20px; bottom: 80px; }
   .intro, .section { padding: 72px 20px; }
@@ -372,12 +302,8 @@ img, video { display: block; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
-  /* no long scroll region, no travelling wave: a still, evenly lit outline */
+  /* no long scroll region: the still wordmark fills one viewport */
   .hero-zone { height: 100svh; }
-  .lg-band .lg-glyph { animation: none !important; stroke-dasharray: none; }
-  .lg-band { opacity: .16; }
-  .mark-frame { transition: none; }
-  .hero-mark:hover .mark-frame { transform: none; }
   .hero-chrome { opacity: 1; }
   .brandwall-track { animation: none !important; flex-wrap: wrap; width: 100%; justify-content: center; }
   .brandwall-viewport { -webkit-mask-image: none; mask-image: none; }

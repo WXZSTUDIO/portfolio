@@ -38,58 +38,32 @@ function TopNav() {
 }
 
 /* ------------------------------------------------------------------ *
- * Neon-outline wordmark
+ * Black wordmark with a white outline
  *
- * Reference look: a thin HOLLOW outline on pure black, wrapped in a wide,
- * foggy colour glow spread evenly along the whole contour. No container,
- * no rounded plate, no glass fill, no white-hot beam core.
- *
- * One <text> per letter, measured after the font loads so w / x / z never
- * overlap. Every layer paints only its STROKE (fill: none) on the same
- * glyph geometry - the interiors stay pure black.
- *
- * The single moving element is a very wide, very soft brightness wave
- * (dash 1200/800, period 2000u) whose offset travels exactly one period
- * per 5.2s lap -> seamless, with no hard bright segment.
+ * Static by design: no glow, no colour sweep, no travelling light band,
+ * no hover animation. One <text> per letter, measured after the font
+ * loads so w / x / z never overlap. Each glyph is filled pure black
+ * (so it dissolves into the black stage) and carries a clean white
+ * outline — the only bright element in the hero.
  * ------------------------------------------------------------------ */
 const CHARS = SITE.wordmark.split('')
-const LAP = 5.2 // seconds per seamless lap
 
-function GlyphSet({ className }: { className: string }) {
-  return (
-    <g className={`lg-set ${className}`}>
-      {CHARS.map((ch, i) => (
-        <text
-          key={ch}
-          className="lg-glyph"
-          data-ch={ch}
-          y={275}
-          textAnchor="start"
-          style={{ animationDelay: `${(-i * LAP) / CHARS.length}s` }}
-        >{ch}</text>
-      ))}
-    </g>
-  )
-}
-
-function LiquidMark() {
+function Wordmark() {
   const svgRef = useRef<SVGSVGElement>(null)
 
-  // Measure the real glyph advances once Raleway is ready, then place the
-  // three letters with an even, positive gap and centre the whole group.
+  // Measure real glyph advances once Raleway is ready, then place the three
+  // letters with an even, positive gap and centre the whole group.
   useEffect(() => {
     const svg = svgRef.current
     if (!svg) return
     let cancelled = false
     const layout = () => {
       if (cancelled) return
-      const probe = (ch: string) =>
-        svg.querySelector<SVGTextElement>(`.lg-line .lg-glyph[data-ch="${ch}"]`)
       const widths = CHARS.map(ch => {
-        const node = probe(ch)
+        const node = svg.querySelector<SVGTextElement>(`.lg-glyph[data-ch="${ch}"]`)
         return node ? node.getComputedTextLength() : 260
       })
-      const gap = 18 // tight, but never touching
+      const gap = 18
       const total = widths.reduce((a, b) => a + b, 0) + gap * (CHARS.length - 1)
       let x = (1000 - total) / 2
       const xs = widths.map(w => { const at = x; x += w + gap; return at })
@@ -106,29 +80,11 @@ function LiquidMark() {
 
   return (
     <svg className="lg-svg" viewBox="0 0 1000 320" ref={svgRef} aria-hidden="true">
-      <defs>
-        {/* One horizontal, spatial colour sweep across the whole wordmark.
-            Every stop reads a CSS variable -> retune the palette in one place. */}
-        <linearGradient id="lg-flow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
-          <stop offset="0" style={{ stopColor: 'var(--lg-violet)' }} />
-          <stop offset=".18" style={{ stopColor: 'var(--lg-cyan)' }} />
-          <stop offset=".46" style={{ stopColor: 'var(--lg-cyan)' }} />
-          <stop offset=".62" style={{ stopColor: 'var(--lg-amber)' }} />
-          <stop offset=".84" style={{ stopColor: 'var(--lg-emerald)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--lg-emerald)' }} />
-        </linearGradient>
-      </defs>
-
-      {/* 1. wide fog - the main ambient bloom, evenly spread on the contour */}
-      <GlyphSet className="lg-fog" />
-      {/* 2. mid glow */}
-      <GlyphSet className="lg-glow" />
-      {/* 3. tight glow hugging the outline */}
-      <GlyphSet className="lg-near" />
-      {/* 4. wide, soft brightness wave travelling along the edge */}
-      <GlyphSet className="lg-band" />
-      {/* 5. crisp thin hollow outline - drawn last so it stays sharp */}
-      <GlyphSet className="lg-line" />
+      <g className="lg-set">
+        {CHARS.map(ch => (
+          <text key={ch} className="lg-glyph" data-ch={ch} y={275} textAnchor="start">{ch}</text>
+        ))}
+      </g>
     </svg>
   )
 }
@@ -137,7 +93,6 @@ function Hero() {
   const h = SITE.hero
   const zoneRef = useRef<HTMLDivElement>(null)
   const scaleRef = useRef<HTMLDivElement>(null)
-  const markRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const zone = zoneRef.current
@@ -157,8 +112,8 @@ function Hero() {
       const travel = Math.max(1, rect.height - window.innerHeight)
       const p = Math.min(1, Math.max(0, -rect.top / travel))
       const eased = p * p * (3 - 2 * p) // smoothstep
-      // transform only → compositor, no reflow. Hover scale lives on a
-      // separate nested node so the two transforms never overwrite.
+      // transform only → compositor, no reflow. The wordmark itself is
+      // completely static; only this scale reacts to scroll.
       scaleEl.style.transform = `translate3d(0,0,0) scale(${(1 - eased * 0.78).toFixed(4)})`
       zone.style.setProperty('--p', p.toFixed(4))
     }
@@ -173,26 +128,6 @@ function Hero() {
     }
   }, [])
 
-  // Hover: change playbackRate instead of animation-duration → the beam
-  // speeds up continuously with no phase jump or restart.
-  useEffect(() => {
-    const mark = markRef.current
-    if (!mark || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const setRate = (rate: number) => {
-      mark.querySelectorAll<SVGTextElement>('.lg-glyph').forEach(node => {
-        node.getAnimations().forEach(a => { a.playbackRate = rate })
-      })
-    }
-    const enter = () => setRate(1.7)
-    const leave = () => setRate(1)
-    mark.addEventListener('pointerenter', enter)
-    mark.addEventListener('pointerleave', leave)
-    return () => {
-      mark.removeEventListener('pointerenter', enter)
-      mark.removeEventListener('pointerleave', leave)
-    }
-  }, [])
-
   return (
     <div className="hero-zone" id="top" ref={zoneRef}>
       <header className="hero">
@@ -200,11 +135,9 @@ function Hero() {
           {h.left.map(t => <span key={t}>{t}</span>)}
         </div>
 
-        <div className="hero-mark" ref={markRef} role="img" aria-label={`${SITE.brand} wordmark`}>
+        <div className="hero-mark" role="img" aria-label={`${SITE.brand} wordmark`}>
           <div className="mark-scale" ref={scaleRef}>
-            <div className="mark-frame">
-              <LiquidMark />
-            </div>
+            <Wordmark />
           </div>
         </div>
 
