@@ -11,12 +11,13 @@
   --line: #262626;
   --blue: #1b32ff;
 
-  /* Liquid-glass edge-flow palette — change these three to retune the beam */
+  /* Neon edge-glow palette — change these to retune the colour sweep */
+  --lg-violet: #A24BFF;    /* 左端紫调（参考图） */
   --lg-cyan: #00D2FF;      /* 青蓝 */
   --lg-amber: #FFB800;     /* 暖金 / 琥珀 */
   --lg-emerald: #10B981;   /* 荧光绿 / 翠绿 */
-  --lg-lap: 5.2s;          /* one seamless lap, 4s–6s */
-  --lg-dash: 220 1780;     /* beam length + gap = 2000u = one exact period */
+  --lg-lap: 5.2s;          /* one seamless lap, 4s-6s */
+  --lg-dash: 1200 800;     /* wave width + gap = 2000u = one exact period */
 }
 
 * { box-sizing: border-box; }
@@ -63,14 +64,14 @@ img, video { display: block; }
 .pill-blue:hover { background: #2b41ff; }
 .pill-dark { background: var(--surface-2); border-color: transparent; color: #b8b8b8; padding: 7px 12px; font-size: 10px; }
 
-/* ---------- hero: liquid-glass wordmark + flowing edge glow ---------- */
+/* ---------- hero: neon-outline wordmark + foggy edge glow ---------- */
 /*
   1. .hero-zone   = tall outer scroll region
   2. .hero        = sticky inner layer, pinned to the viewport
   3. .mark-scale  = JS scroll-driven transform: scale() ONLY
   4. .mark-frame  = hover elastic scale (separate node, no transform clash)
-  5. .lg-svg      = one <text> per letter; stroke-dashoffset runs exactly
-                    one dash period → seamless loop along the glyph contour.
+  5. .lg-svg      = one <text> per letter; only the STROKE is painted, so
+                    the letters stay hollow and the background stays black.
 */
 .hero-zone {
   --p: 0;
@@ -85,24 +86,15 @@ img, video { display: block; }
   overflow: hidden;
   isolation: isolate;
 }
-.hero::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(42% 42% at 32% 50%, rgba(0,210,255,.13), transparent 72%),
-    radial-gradient(38% 40% at 68% 46%, rgba(255,184,0,.10), transparent 74%),
-    radial-gradient(32% 36% at 52% 62%, rgba(16,185,129,.10), transparent 76%);
-  opacity: calc(.3 + var(--p) * .9);
-  filter: blur(14px);
-}
 .hero-chrome { opacity: clamp(0, calc(1 - var(--p) * 2.3), 1); }
 .hero-side { display: flex; flex-direction: column; gap: 2px; font-size: 12px; letter-spacing: -.01em; line-height: 1.55; }
 .hero-side-left { align-self: center; justify-self: start; }
 .hero-side-right { align-self: center; justify-self: end; text-align: right; }
 
 .hero-mark {
-  --lg-boost: 0;                 /* hover brightness, 0 → 1 */
+  --lg-boost: 0;
   position: relative; justify-self: center;
-  width: min(88vw, 1080px); min-width: 0;
+  width: min(78vw, 1000px); min-width: 0;
   isolation: isolate;
   cursor: default;
   user-select: none;
@@ -116,70 +108,29 @@ img, video { display: block; }
 .mark-frame {
   position: relative;
   transform: scale(1);
-  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1); /* soft spring */
+  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1);
 }
 .hero-mark:hover .mark-frame { transform: scale(1.028); }
-
-/* Coloured light behind the glass — gives backdrop-filter something to refract. */
-.lg-aura {
-  position: absolute; inset: 4% 1% 20%; border-radius: 999px; pointer-events: none;
-  background:
-    radial-gradient(38% 62% at 26% 52%, rgba(0,210,255,.17), transparent 70%),
-    radial-gradient(34% 58% at 72% 46%, rgba(255,184,0,.13), transparent 72%),
-    radial-gradient(30% 52% at 52% 68%, rgba(16,185,129,.13), transparent 74%);
-  filter: blur(26px);
-  opacity: calc(.7 + var(--lg-boost) * .3);
-  transition: opacity .45s ease;
-}
-/* Liquid-glass surface: rounded, near-invisible body, top specular + inset. */
-.lg-plate {
-  position: absolute; left: 2%; right: 2%; top: 10%; bottom: 26%;
-  border-radius: 999px; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.008) 45%, rgba(255,255,255,.026));
-  border: 1px solid rgba(255,255,255,.07);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.22),
-    inset 0 -18px 36px rgba(0,0,0,.45),
-    0 24px 70px rgba(0,0,0,.35);
-  transition: box-shadow .45s ease, border-color .45s ease;
-}
-.hero-mark:hover .lg-plate {
-  border-color: rgba(255,255,255,.13);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.34),
-    inset 0 -18px 36px rgba(0,0,0,.42),
-    0 24px 80px rgba(0,0,0,.4);
-}
-.lg-plate::before {
-  content: ''; position: absolute; left: 6%; right: 6%; top: 0; height: 44%;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255,255,255,.10), transparent);
-  filter: blur(6px);
-}
 
 .lg-svg {
   position: relative; z-index: 1;
   display: block; width: 100%; height: auto;
-  overflow: visible;               /* let the blurred bloom escape the viewBox */
+  overflow: visible;               /* let the fog escape the viewBox */
   opacity: 0; transition: opacity .6s ease;
 }
 .lg-svg.is-ready { opacity: 1; }
-.lg-set { fill: none; }
+.lg-set { fill: none; }             /* hollow letters, pure black interiors */
 .lg-glyph {
   font-family: 'Raleway', sans-serif;
   font-weight: 700;
-  font-size: 360px;
-  stroke-linejoin: round;          /* smooth, rounded corner transitions */
+  font-size: 450px;
+  stroke-linejoin: miter;
   stroke-linecap: round;
 }
 
-/* The three animated layers share ONE dash period (2000u). Offsetting by
-   exactly one period per lap means frame 0 and frame 100% are identical. */
-.lg-bloom .lg-glyph,
-.lg-refract .lg-glyph,
-.lg-beam-core .lg-glyph {
+/* Only the soft brightness wave is animated. Its dash period is 2000u and
+   the offset travels exactly one period per lap => frame 0 == frame 100%. */
+.lg-band .lg-glyph {
   stroke-dasharray: var(--lg-dash);
   animation: lgEdgeFlow var(--lg-lap) linear infinite;
   will-change: stroke-dashoffset;
@@ -189,53 +140,44 @@ img, video { display: block; }
   to   { stroke-dashoffset: -2000; }
 }
 
-/* 1. a very quiet ambient contour — deliberately NOT the colour source,
-      so the moving beam reads as ONE travelling light band, not a
-      permanently rainbow-lit outline. */
-.lg-ambient {
-  stroke: url(#lg-flow); stroke-width: 15;
-  filter: blur(24px);
+/* 1. wide fog: the main ambient bloom, evenly spread along the contour */
+.lg-fog {
+  stroke: url(#lg-flow); stroke-width: 42;
+  filter: blur(58px);
   mix-blend-mode: screen;
-  opacity: calc(.13 + var(--lg-boost) * .12);
+  opacity: calc(.48 + var(--lg-boost) * .14);
   transition: opacity .45s ease;
 }
-/* 2. travelling beam + 3-layer gaussian halo (feGaussianBlur in #lg-bloom) */
-.lg-bloom {
-  stroke: url(#lg-flow); stroke-width: 9;
+/* 2. mid glow */
+.lg-glow {
+  stroke: url(#lg-flow); stroke-width: 14;
+  filter: blur(20px);
   mix-blend-mode: screen;
-  opacity: calc(.8 + var(--lg-boost) * .2);
+  opacity: calc(.55 + var(--lg-boost) * .16);
   transition: opacity .45s ease;
 }
-/* 3. the glass itself */
-.lg-body {
-  fill: url(#lg-glass);
-  stroke: rgba(226,242,255,.16); stroke-width: 1.2;
+/* 3. tight glow hugging the outline */
+.lg-near {
+  stroke: url(#lg-flow); stroke-width: 6;
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  opacity: calc(.5 + var(--lg-boost) * .14);
+  transition: opacity .45s ease;
 }
-/* 4. beam light bleeding through → faint internal refraction / reflection */
-.lg-refract {
-  stroke: url(#lg-flow); stroke-width: 16;
+/* 4. wide, soft brightness wave travelling along the edge */
+.lg-band {
+  stroke: url(#lg-flow); stroke-width: 12;
   filter: blur(11px);
   mix-blend-mode: screen;
-  opacity: .18;
+  opacity: calc(.26 + var(--lg-boost) * .12);
 }
-/* 5. clean, quiet outline + flow track */
-.lg-track { stroke: url(#lg-flow); stroke-width: 1.6; opacity: .26; }
-/* 6. white-hot core riding on the beam */
-.lg-beam-core {
-  stroke: rgba(255,255,255,.95); stroke-width: 2.2;
-  mix-blend-mode: screen;
-  opacity: calc(.8 + var(--lg-boost) * .2);
+/* 5. thin hollow outline - deliberately dim, so the glow reads as fog,
+      not as a bright neon tube */
+.lg-line {
+  stroke: url(#lg-flow); stroke-width: 1.8;
+  opacity: calc(.7 + var(--lg-boost) * .16);
   transition: opacity .45s ease;
 }
-/* 7. specular stripe, inset glow, crisp rim */
-.lg-sheen { fill: url(#lg-sheen); mix-blend-mode: screen; opacity: .55; }
-.lg-inset {
-  fill: url(#lg-inset);
-  stroke: rgba(255,255,255,.14); stroke-width: 2.4;
-  mix-blend-mode: screen; opacity: .75;
-}
-.lg-rim { stroke: rgba(228,242,255,.55); stroke-width: 1.2; opacity: .38; }
-
 .hero-cta { position: absolute; right: 4vw; bottom: 92px; }
 .hero-scroll {
   position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%);
@@ -392,6 +334,10 @@ img, video { display: block; }
   .lang { display: none; }
   .hero { grid-template-columns: 1fr; padding: 96px 20px; align-content: center; gap: 34px; }
   .hero-mark { justify-self: center; width: min(94vw, 620px); }
+  .lg-fog { filter: blur(34px); }
+  .lg-glow { filter: blur(14px); }
+  .lg-near { filter: blur(5px); }
+  .lg-band { filter: blur(8px); }
   .hero-side { align-self: auto; justify-self: center; text-align: center !important; }
   .hero-cta { right: 20px; bottom: 80px; }
   .intro, .section { padding: 72px 20px; }
@@ -426,19 +372,13 @@ img, video { display: block; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
-  /* no long scroll region, no travelling beam: a still, well-lit glass mark */
+  /* no long scroll region, no travelling wave: a still, evenly lit outline */
   .hero-zone { height: 100svh; }
-  .lg-bloom .lg-glyph,
-  .lg-refract .lg-glyph,
-  .lg-beam-core .lg-glyph { animation: none !important; stroke-dasharray: none; }
-  .lg-bloom { stroke-width: 5; opacity: .6; }
-  .lg-refract { opacity: .12; }
-  .lg-beam-core { opacity: .35; }
-  .lg-ambient { opacity: .32; }
-  .mark-frame, .lg-plate, .lg-aura { transition: none; }
+  .lg-band .lg-glyph { animation: none !important; stroke-dasharray: none; }
+  .lg-band { opacity: .16; }
+  .mark-frame { transition: none; }
   .hero-mark:hover .mark-frame { transform: none; }
   .hero-chrome { opacity: 1; }
-  .hero::before { opacity: .3; }
   .brandwall-track { animation: none !important; flex-wrap: wrap; width: 100%; justify-content: center; }
   .brandwall-viewport { -webkit-mask-image: none; mask-image: none; }
   .brandwall-item[aria-hidden="true"] { display: none; }

@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: WXZ STUDIO Monochrome Grid + Liquid Glass Wordmark
-description: Pure black, blue-accented editorial grid based on mowa.studio — oversized headings, rounded surfaces, two-column work wall and numbered service rows, with a liquid-glass hero wordmark carrying an animated flowing edge glow.
+name: WXZ STUDIO Monochrome Grid + Neon Outline Wordmark
+description: Pure black, blue-accented editorial grid based on mowa.studio — oversized headings, rounded surfaces, two-column work wall and numbered service rows, with a hollow neon-outline hero wordmark wrapped in a soft, foggy colour glow.
 colors:
   primary: "#1B32FF"
   ink: "#000000"
@@ -93,11 +93,11 @@ WXZ STUDIO's landing page follows a monochrome studio grid: pure black stage, wh
 
 `ink` is the page background. `surface` and `surfaceRaised` build quiet cards and pills. `onInk` carries all primary text. `muted` is used for secondary copy, mono labels and captions. `primary` is reserved for active filters and the main CTA. `hairline` draws the 1px grid rows.
 
-The hero's flowing-edge palette is deliberately kept outside the grid tokens so it stays easy to retune in one place — CSS variables in `src/landing.css`: `--lg-cyan: #00D2FF` (青蓝), `--lg-amber: #FFB800` (暖金/琥珀), `--lg-emerald: #10B981` (荧光绿/翠绿), plus `--lg-lap: 5.2s` and `--lg-dash: 220 1780` (the dash period and the keyframe offset must stay in sync at 2000u).
+The hero's glow palette is deliberately kept outside the grid tokens so it stays easy to retune in one place — CSS variables in `src/landing.css`: `--lg-violet: #A24BFF` (左端紫调), `--lg-cyan: #00D2FF` (青蓝), `--lg-amber: #FFB800` (暖金/琥珀), `--lg-emerald: #10B981` (荧光绿/翠绿), plus `--lg-lap: 5.2s` and `--lg-dash: 1200 800` (the dash period and the keyframe offset must stay in sync at 2000u). These stops form one horizontal `userSpaceOnUse` sweep across the whole word, not a repeating gradient.
 
 ## Typography
 
-`display` is large, tight and confident, used for section titles. `heading` is used for service and card titles. `body` stays compact and left-aligned. `mono` labels navigation, eyebrow text, tags, numbers and buttons. The hero wordmark `wxz` is live SVG text in Raleway Bold (700), never an image file. Each letter is an independent `<text>` node; after `document.fonts.ready` the glyph advances are measured and the three letters are placed with an even positive gap, so they never overlap and the group stays centred.
+`display` is large, tight and confident, used for section titles. `heading` is used for service and card titles. `body` stays compact and left-aligned. `mono` labels navigation, eyebrow text, tags, numbers and buttons. The hero wordmark `wxz` is live SVG text in Raleway Bold (700), never an image file. Each letter is an independent `<text>` node; after `document.fonts.ready` the glyph advances are measured and the three letters are placed with an even positive gap (18u), so they never overlap and the group stays centred. Every layer uses `fill: none` — only the stroke is painted, so the letters are hollow and their interiors stay pure black.
 
 ## Layout & Spacing
 
@@ -105,13 +105,17 @@ Desktop: full-width sections with `4vw` side padding, two-column work grid, thre
 
 ## Shapes
 
-`lg` on about and quick-start cards, `md` on photography plates, `pill` on buttons and tags, `sm` reserved for small utility corners. Hairlines replace heavy borders.
+`lg` on about and quick-start cards, `md` on photography plates, `pill` on buttons and tags, `sm` reserved for small utility corners. Hairlines replace heavy borders. The hero wordmark has **no container, plate, pill or rounded rectangle of any kind** — it sits directly on the black stage with only its own glow.
 
 ## Motion & Micro-interactions
 
 Section reveals are subtle 14px rises. Filter and FAQ interactions are immediate. The hero uses a tall outer scroll region with a `position: sticky` inner layer: scroll progress drives a compositor-only `transform: scale()` on the wordmark (never `font-size`, so no reflow), frame-throttled with `requestAnimationFrame`.
 
-The wordmark is liquid glass with an **animated flowing edge glow**. The light is not a static bloom or a brightness pulse: `stroke-dasharray: 220 1780` (period 2000u) plus `stroke-dashoffset: 0 → -2000` over `--lg-lap: 5.2s` sends a light band travelling along the actual glyph outline and loops seamlessly, because one lap equals exactly one dash period. Each of the three letters is staggered by 1/3 of a lap, so the beam relays `w → x → z`. Three `--lg-*` variables define the cyan / emerald / amber palette in `userSpaceOnUse` gradients, so the band changes colour as it travels. `feGaussianBlur` at 26 / 13 / 5 is merged into the beam for a soft multi-layer ambient halo; a blurred low-opacity pass inside the glass supplies faint internal refraction. The glass itself has a translucent diagonal gradient, a narrow specular stripe, a top/bottom inset glow, a crisp rim and rounded `stroke-linejoin`. Hover raises `--lg-boost` (brightness) and speeds the beam via `Animation.playbackRate = 1.7` — not `animation-duration`, so there is no phase jump — while a spring `cubic-bezier(.34, 1.56, .64, 1)` gives a soft elastic scale. Hover and scroll scales live on separate nested nodes so the transforms never overwrite each other. Under `prefers-reduced-motion` the tall region collapses to one viewport, the scale stays at 1, the dash animation is removed and the mark stays a still, well-lit glass object.
+The wordmark is a **hollow neon outline with a foggy edge glow**. The reference is a thin dim contour on pure black wrapped in a wide, even, low-contrast colour haze — not a bright neon tube, not a hard travelling spotlight, and no glass fill, specular stripe or inset panel.
+
+Five layers share the same glyph geometry and all paint only stroke: a wide fog (`blur(58px)`), a mid glow (`blur(20px)`), a tight glow (`blur(6px)`), a soft travelling brightness wave, and a deliberately dim 1.8u crisp outline drawn last. The `--lg-*` stops form a single horizontal `userSpaceOnUse` sweep (violet → cyan → amber → emerald across the word), so colour varies by position rather than repeating. There is no white-hot core, no short bright dash, no rim highlight and no rounded container.
+
+Motion lives only in the wide wave: `stroke-dasharray: 1200 800` (period 2000u) with `stroke-dashoffset: 0 → -2000` over `--lg-lap: 5.2s`, so one lap equals exactly one dash period and the loop is seamless. The wave is wide, heavily blurred and low opacity, so it reads as a gentle brightness drift along the contour, not a beam. The three letters are staggered by 1/3 of a lap. Hover raises `--lg-boost` (brightness) and speeds the wave via `Animation.playbackRate = 1.7` — not `animation-duration`, so there is no phase jump — while a spring `cubic-bezier(.34, 1.56, .64, 1)` gives a soft elastic scale. Hover and scroll scales live on separate nested nodes so the transforms never overwrite each other. Under `prefers-reduced-motion` the tall region collapses to one viewport, the scale stays at 1, the dash animation is removed and the mark stays a still, evenly lit outline.
 
 ## Voice & Content Strategy
 
@@ -121,12 +125,13 @@ Chinese first; English is used only for structural labels (`PROJECTS`, `SERVICES
 
 - **Buttons** → `cta-primary`, `cta-ghost`
 - **Cards** → `work-card`, `badge`
-- **Hero** → `hero-wordmark` (liquid-glass SVG text with the `--lg-*` flowing-edge palette)
+- **Hero** → `hero-wordmark` (hollow SVG outline + foggy `--lg-*` colour sweep, container-free)
 
 ## Do's and Don'ts
 
 - Do keep the background black and let images carry color.
 - Do use blue only for active states and primary actions.
-- Don't add gradients or glows to cards, sections or buttons — the liquid-glass edge glow is reserved exclusively for the hero wordmark.
+- Don't add gradients or glows to cards, sections or buttons — the edge glow is reserved exclusively for the hero wordmark.
+- Don't put the wordmark in a plate, capsule, card or any rounded container. No glass fill, no specular stripe, no white-hot beam core.
 - Don't stack copies of the word to fake a halo. All glow comes from SVG stroke on the shared glyph contours; letters must stay separate with a positive gap.
 - Don't hotlink assets; everything lives in `public/assets/` and fonts are self-hosted through `@fontsource`.

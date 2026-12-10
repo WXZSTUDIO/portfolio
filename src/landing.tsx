@@ -38,29 +38,33 @@ function TopNav() {
 }
 
 /* ------------------------------------------------------------------ *
- * Liquid-glass wordmark
+ * Neon-outline wordmark
  *
- * One <text> per letter, laid out with measured widths so w / x / z never
- * touch. Every visual layer re-uses the exact same glyph geometry; the
- * glow is drawn by SVG stroke on the glyph OUTLINE, not by stacked copies
- * of the whole word. A dash pattern with a 2000u period is animated by
- * exactly one period (stroke-dashoffset 0 → -2000), so the light band
- * travels along the contour and loops with no seam.
+ * Reference look: a thin HOLLOW outline on pure black, wrapped in a wide,
+ * foggy colour glow spread evenly along the whole contour. No container,
+ * no rounded plate, no glass fill, no white-hot beam core.
+ *
+ * One <text> per letter, measured after the font loads so w / x / z never
+ * overlap. Every layer paints only its STROKE (fill: none) on the same
+ * glyph geometry - the interiors stay pure black.
+ *
+ * The single moving element is a very wide, very soft brightness wave
+ * (dash 1200/800, period 2000u) whose offset travels exactly one period
+ * per 5.2s lap -> seamless, with no hard bright segment.
  * ------------------------------------------------------------------ */
 const CHARS = SITE.wordmark.split('')
-const LAP = 5.2 // seconds per seamless lap (4s–6s band)
+const LAP = 5.2 // seconds per seamless lap
 
-function GlyphSet({ className, filter }: { className: string; filter?: string }) {
+function GlyphSet({ className }: { className: string }) {
   return (
-    <g className={`lg-set ${className}`} filter={filter}>
+    <g className={`lg-set ${className}`}>
       {CHARS.map((ch, i) => (
         <text
           key={ch}
           className="lg-glyph"
           data-ch={ch}
-          y={250}
+          y={275}
           textAnchor="start"
-          // Stagger each glyph by 1/3 of a lap: the beam relays w → x → z.
           style={{ animationDelay: `${(-i * LAP) / CHARS.length}s` }}
         >{ch}</text>
       ))}
@@ -80,12 +84,12 @@ function LiquidMark() {
     const layout = () => {
       if (cancelled) return
       const probe = (ch: string) =>
-        svg.querySelector<SVGTextElement>(`.lg-body .lg-glyph[data-ch="${ch}"]`)
+        svg.querySelector<SVGTextElement>(`.lg-line .lg-glyph[data-ch="${ch}"]`)
       const widths = CHARS.map(ch => {
         const node = probe(ch)
-        return node ? node.getComputedTextLength() : 210
+        return node ? node.getComputedTextLength() : 260
       })
-      const gap = 54
+      const gap = 18 // tight, but never touching
       const total = widths.reduce((a, b) => a + b, 0) + gap * (CHARS.length - 1)
       let x = (1000 - total) / 2
       const xs = widths.map(w => { const at = x; x += w + gap; return at })
@@ -101,76 +105,30 @@ function LiquidMark() {
   }, [])
 
   return (
-    <svg className="lg-svg" viewBox="0 0 1000 400" ref={svgRef} aria-hidden="true">
+    <svg className="lg-svg" viewBox="0 0 1000 320" ref={svgRef} aria-hidden="true">
       <defs>
-        {/* Flow palette. All three stops read CSS variables → easy to retune. */}
+        {/* One horizontal, spatial colour sweep across the whole wordmark.
+            Every stop reads a CSS variable -> retune the palette in one place. */}
         <linearGradient id="lg-flow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
-          <stop offset="0" style={{ stopColor: 'var(--lg-cyan)' }} />
-          <stop offset=".20" style={{ stopColor: 'var(--lg-emerald)' }} />
-          <stop offset=".42" style={{ stopColor: 'var(--lg-amber)' }} />
-          <stop offset=".62" style={{ stopColor: 'var(--lg-cyan)' }} />
-          <stop offset=".82" style={{ stopColor: 'var(--lg-emerald)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--lg-cyan)' }} />
+          <stop offset="0" style={{ stopColor: 'var(--lg-violet)' }} />
+          <stop offset=".18" style={{ stopColor: 'var(--lg-cyan)' }} />
+          <stop offset=".46" style={{ stopColor: 'var(--lg-cyan)' }} />
+          <stop offset=".62" style={{ stopColor: 'var(--lg-amber)' }} />
+          <stop offset=".84" style={{ stopColor: 'var(--lg-emerald)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--lg-emerald)' }} />
         </linearGradient>
-
-        {/* Glass body: bright top edge, deep translucent core, warm bottom bounce. */}
-        <linearGradient id="lg-glass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style={{ stopColor: '#ffffff', stopOpacity: .22 }} />
-          <stop offset=".22" style={{ stopColor: 'var(--lg-cyan)', stopOpacity: .12 }} />
-          <stop offset=".52" style={{ stopColor: '#0a1224', stopOpacity: .82 }} />
-          <stop offset=".78" style={{ stopColor: 'var(--lg-amber)', stopOpacity: .09 }} />
-          <stop offset="1" style={{ stopColor: '#ffffff', stopOpacity: .14 }} />
-        </linearGradient>
-
-        {/* Narrow diagonal specular stripe. */}
-        <linearGradient id="lg-sheen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
-          <stop offset=".34" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
-          <stop offset=".44" style={{ stopColor: '#ffffff', stopOpacity: .6 }} />
-          <stop offset=".50" style={{ stopColor: '#ffffff', stopOpacity: .12 }} />
-          <stop offset=".58" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
-          <stop offset="1" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
-        </linearGradient>
-
-        {/* Inset glow: top + bottom inner light. */}
-        <linearGradient id="lg-inset" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style={{ stopColor: '#ffffff', stopOpacity: .3 }} />
-          <stop offset=".18" style={{ stopColor: '#ffffff', stopOpacity: .07 }} />
-          <stop offset=".45" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
-          <stop offset=".86" style={{ stopColor: '#ffffff', stopOpacity: 0 }} />
-          <stop offset="1" style={{ stopColor: '#d2f0ff', stopOpacity: .18 }} />
-        </linearGradient>
-
-        {/* Three stacked gaussian blurs → soft ambient bloom around the beam. */}
-        <filter id="lg-bloom" x="-70%" y="-70%" width="240%" height="240%" colorInterpolationFilters="sRGB">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="26" result="b1" />
-          <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="b2" />
-          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b3" />
-          <feMerge>
-            <feMergeNode in="b1" />
-            <feMergeNode in="b2" />
-            <feMergeNode in="b3" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
       </defs>
 
-      {/* 1. constant, very soft coloured contour so the glass never looks flat */}
-      <GlyphSet className="lg-ambient" />
-      {/* 2. the flowing beam + its multi-blur halo */}
-      <GlyphSet className="lg-bloom" filter="url(#lg-bloom)" />
-      {/* 3. liquid-glass body */}
-      <GlyphSet className="lg-body" />
-      {/* 4. light bleeding through the glass → faint internal refraction */}
-      <GlyphSet className="lg-refract" />
-      {/* 5. clean static outline / flow track */}
-      <GlyphSet className="lg-track" />
-      {/* 6. white-hot beam core */}
-      <GlyphSet className="lg-beam-core" />
-      {/* 7. specular highlight, inset glow, crisp rim */}
-      <GlyphSet className="lg-sheen" />
-      <GlyphSet className="lg-inset" />
-      <GlyphSet className="lg-rim" />
+      {/* 1. wide fog - the main ambient bloom, evenly spread on the contour */}
+      <GlyphSet className="lg-fog" />
+      {/* 2. mid glow */}
+      <GlyphSet className="lg-glow" />
+      {/* 3. tight glow hugging the outline */}
+      <GlyphSet className="lg-near" />
+      {/* 4. wide, soft brightness wave travelling along the edge */}
+      <GlyphSet className="lg-band" />
+      {/* 5. crisp thin hollow outline - drawn last so it stays sharp */}
+      <GlyphSet className="lg-line" />
     </svg>
   )
 }
@@ -245,8 +203,6 @@ function Hero() {
         <div className="hero-mark" ref={markRef} role="img" aria-label={`${SITE.brand} wordmark`}>
           <div className="mark-scale" ref={scaleRef}>
             <div className="mark-frame">
-              <div className="lg-aura" aria-hidden="true" />
-              <div className="lg-plate" aria-hidden="true" />
               <LiquidMark />
             </div>
           </div>
