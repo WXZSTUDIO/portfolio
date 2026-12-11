@@ -38,13 +38,13 @@ function TopNav() {
 }
 
 /* ------------------------------------------------------------------ *
- * Black wordmark with a white outline
+ * Wordmark: hollow at rest, solid while scrolling
  *
- * Static by design: no glow, no colour sweep, no travelling light band,
- * no hover animation. One <text> per letter, measured after the font
- * loads so w / x / z never overlap. Each glyph is filled pure black
- * (so it dissolves into the black stage) and carries a clean white
- * outline — the only bright element in the hero.
+ * Two perfectly aligned glyph layers share the same measured geometry.
+ * The base layer is a black fill + white outline (hollow). A second
+ * layer is a white fill whose OPACITY rises with scroll progress —
+ * opacity is compositor-only, so the hollow → solid transition never
+ * triggers layout or paint. No glow, no colour sweep, no hover motion.
  * ------------------------------------------------------------------ */
 const CHARS = SITE.wordmark.split('')
 
@@ -80,9 +80,16 @@ function Wordmark() {
 
   return (
     <svg className="lg-svg" viewBox="0 0 1000 320" ref={svgRef} aria-hidden="true">
-      <g className="lg-set">
+      {/* base: hollow — black fill dissolves into the stage, white outline stays */}
+      <g className="lg-set lg-outline">
         {CHARS.map(ch => (
           <text key={ch} className="lg-glyph" data-ch={ch} y={275} textAnchor="start">{ch}</text>
+        ))}
+      </g>
+      {/* overlay: solid — white fill fades in on scroll; opacity only, GPU friendly */}
+      <g className="lg-set lg-solid">
+        {CHARS.map(ch => (
+          <text key={ch} className="lg-glyph lg-glyph-solid" data-ch={ch} y={275} textAnchor="start">{ch}</text>
         ))}
       </g>
     </svg>
@@ -101,7 +108,9 @@ function Hero() {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) {
+      // Static, hollow wordmark: no scale, no fill transition.
       scaleEl.style.transform = 'translate3d(0,0,0) scale(1)'
+      zone.style.setProperty('--solid', '0')
       return
     }
 
@@ -112,9 +121,12 @@ function Hero() {
       const travel = Math.max(1, rect.height - window.innerHeight)
       const p = Math.min(1, Math.max(0, -rect.top / travel))
       const eased = p * p * (3 - 2 * p) // smoothstep
-      // transform only → compositor, no reflow. The wordmark itself is
-      // completely static; only this scale reacts to scroll.
+      // transform only → compositor, no reflow.
       scaleEl.style.transform = `translate3d(0,0,0) scale(${(1 - eased * 0.78).toFixed(4)})`
+      // hollow → solid: the white-fill layer reaches full opacity a little
+      // before the sticky stage ends. Opacity is compositor-only.
+      const fill = Math.min(1, Math.max(0, p / 0.82))
+      zone.style.setProperty('--solid', (fill * fill * (3 - 2 * fill)).toFixed(4))
       zone.style.setProperty('--p', p.toFixed(4))
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(render) }

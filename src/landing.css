@@ -61,18 +61,21 @@ img, video { display: block; }
 .pill-blue:hover { background: #2b41ff; }
 .pill-dark { background: var(--surface-2); border-color: transparent; color: #b8b8b8; padding: 7px 12px; font-size: 10px; }
 
-/* ---------- hero: black wordmark, white outline ---------- */
+/* ---------- hero: hollow wordmark that fills in on scroll ---------- */
 /*
-  1. .hero-zone   = tall outer scroll region
+  1. .hero-zone   = outer scroll region driving the effect
   2. .hero        = sticky inner layer, pinned to the viewport
   3. .mark-scale  = JS scroll-driven transform: scale() ONLY
-  4. .lg-svg      = one <text> per letter: black fill + clean white stroke.
-                    No glow, no gradient, no animation, no container.
+  4. .lg-svg      = two aligned glyph layers: a hollow base (black fill +
+                    white stroke) and a solid white-fill overlay whose
+                    OPACITY is driven by --solid. No glow, no gradient,
+                    no dash animation, no hover motion, no container.
 */
 .hero-zone {
   --p: 0;
+  --solid: 0;
   position: relative;
-  height: 280vh;
+  height: 190vh;
 }
 .hero {
   position: sticky; top: 0;
@@ -111,6 +114,12 @@ img, video { display: block; }
   stroke-width: var(--wm-stroke-w);
   stroke-linejoin: miter;
   stroke-linecap: round;
+}
+/* solid overlay sits exactly on the hollow glyphs; only opacity animates */
+.lg-solid .lg-glyph-solid {
+  fill: #ffffff;
+  stroke: transparent;
+  opacity: var(--solid);
 }
 .hero-cta { position: absolute; right: 4vw; bottom: 92px; }
 .hero-scroll {

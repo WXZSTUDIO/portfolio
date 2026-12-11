@@ -21,6 +21,15 @@ export const IMAGES = {
   editorial: './assets/spotlight-editorial.webp',
   retail: './assets/spotlight-retail.webp',
   talent: './assets/spotlight-talent.webp',
+  celeb: './assets/cases/celeb-choi-sooyoung.webp',
+  bts: './assets/cases/bts-zhanghao.webp',
+  eccoobix: './assets/cases/eccoobix-hanwichan.webp',
+  perfume: './assets/cases/kerasys-perfume-ai.webp',
+  portre: './assets/cases/portre-product.webp',
+  cocktail: './assets/cases/sangkwae-cocktail.webp',
+  airport: './assets/cases/shinsegae-incheon.webp',
+  fanmeet: './assets/cases/hy-fanmeet.webp',
+  wedding: './assets/cases/wedding-film.webp',
 } as const
 
 export const IMAGE_ALTS = {
@@ -29,6 +38,15 @@ export const IMAGE_ALTS = {
   editorial: 'VITALBEAUTIE 品牌内容系列影像',
   retail: '新世界免税店 Seoul Moon 零售空间影像',
   talent: 'mooekiss × 金允植 人物现场影像',
+  celeb: '田小娟 舞台与幕后侧拍影像',
+  bts: '章浩 拍摄花絮影像',
+  eccoobix: 'ECOOBIX × 韩维辰 品牌影像',
+  perfume: 'KERASYS 香水系列影像',
+  portre: 'Portré 产品广告影像',
+  cocktail: '醒可安 彩虹鸡尾酒产品影像',
+  airport: '新世界 F&B 仁川机场系列影像',
+  fanmeet: 'HY 见面会展位影像',
+  wedding: '婚礼现场影像',
 } as const
 
 /* ---------- Slide 01 ---------- */

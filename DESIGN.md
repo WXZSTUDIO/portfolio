@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: WXZ STUDIO Monochrome Grid + Black Wordmark
-description: Pure black, blue-accented editorial grid based on mowa.studio — oversized headings, rounded surfaces, two-column work wall and numbered service rows, with a static black-fill / white-outline hero wordmark.
+name: WXZ STUDIO Monochrome Grid + Scroll-Fill Wordmark
+description: Pure black, blue-accented editorial grid based on mowa.studio — oversized headings, rounded surfaces, two-column work wall and numbered service rows, with a hero wordmark that fills from hollow to solid on scroll.
 colors:
   primary: "#1B32FF"
   ink: "#000000"
@@ -93,11 +93,11 @@ WXZ STUDIO's landing page follows a monochrome studio grid: pure black stage, wh
 
 `ink` is the page background. `surface` and `surfaceRaised` build quiet cards and pills. `onInk` carries all primary text. `muted` is used for secondary copy, mono labels and captions. `primary` is reserved for active filters and the main CTA. `hairline` draws the 1px grid rows.
 
-The hero wordmark uses only two grid tokens: `ink` for the glyph fill and `onInk` for its outline. There is no glow palette, no gradient and no colour sweep. The three CSS variables in `src/landing.css` — `--wm-fill: #000000`, `--wm-stroke: #FFFFFF`, `--wm-stroke-w: 2.6px` — are the single place to retune the mark.
+The hero wordmark uses only two grid tokens: `ink` for the hollow glyph fill and `onInk` for its outline and solid overlay. There is no glow palette, no gradient and no colour sweep. The three CSS variables in `src/landing.css` — `--wm-fill: #000000`, `--wm-stroke: #FFFFFF`, `--wm-stroke-w: 2.6px` — are the single place to retune the mark.
 
 ## Typography
 
-`display` is large, tight and confident, used for section titles. `heading` is used for service and card titles. `body` uses the same Plus Jakarta Sans family as `display` at a compact size, staying left-aligned; no second general-purpose sans is loaded. `mono` labels navigation, eyebrow text, tags, numbers and buttons. The hero wordmark `wxz` is live SVG text in Raleway Bold (700), never an image file. Each letter is an independent `<text>` node; after `document.fonts.ready` the glyph advances are measured and the three letters are placed with an even positive gap (18u), so they never overlap and the group stays centred. Glyphs are filled `ink` with a thin `onInk` stroke — a black body inside a clean white border.
+`display` is large, tight and confident, used for section titles. `heading` is used for service and card titles. `body` uses the same Plus Jakarta Sans family as `display` at a compact size, staying left-aligned; no second general-purpose sans is loaded. `mono` labels navigation, eyebrow text, tags, numbers and buttons. The hero wordmark `wxz` is live SVG text in Raleway Bold (700), never an image file. Each letter is an independent `<text>` node; after `document.fonts.ready` the glyph advances are measured and the three letters are placed with an even positive gap (18u), so they never overlap and the group stays centred. Two perfectly aligned layers share this geometry: a base glyph filled `ink` with a thin `onInk` stroke (hollow), and a solid `onInk` fill overlaid on top. Work cards are real brand photography from `public/assets/cases/`, local WebP files — no design-composite screenshots and no text-only captures.
 
 ## Layout & Spacing
 
@@ -109,9 +109,9 @@ Desktop: full-width sections with `4vw` side padding, two-column work grid, thre
 
 ## Motion & Micro-interactions
 
-Section reveals are subtle 14px rises. Filter and FAQ interactions are immediate. The hero uses a tall outer scroll region with a `position: sticky` inner layer: scroll progress drives a compositor-only `transform: scale()` on the wordmark (never `font-size`, so no reflow), frame-throttled with `requestAnimationFrame`.
+Section reveals are subtle 14px rises. Filter and FAQ interactions are immediate. The hero uses a `190vh` outer scroll region with a `position: sticky` inner layer: scroll progress drives a compositor-only `transform: scale()` on the wordmark (never `font-size`, so no reflow), frame-throttled with `requestAnimationFrame`. The region is deliberately short — roughly one viewport of travel — so the reader reaches the work wall quickly.
 
-The wordmark itself is **completely static**. A single SVG layer paints black glyph fills with a plain white outline; there is no glow, no colour gradient, no dash animation, no travelling light band, no hover brightness boost and no elastic hover scale. Nothing loops or cycles. Under `prefers-reduced-motion` the tall region collapses to one viewport and the scale stays at 1.
+The wordmark transitions **hollow → solid** as you scroll: a white-fill overlay fades in via `opacity: var(--solid)`, a compositor-only property, reaching full opacity just before the sticky stage ends. At rest it is hollow (black fill, white outline). There is no glow, no colour gradient, no dash animation, no travelling light band, no hover brightness boost and no elastic hover scale — nothing loops or cycles. Under `prefers-reduced-motion` the region collapses to one viewport, the scale stays at 1 and `--solid` stays 0, so the mark remains hollow and fully still.
 
 ## Voice & Content Strategy
 
@@ -121,13 +121,13 @@ Chinese first; English is used only for structural labels (`PROJECTS`, `SERVICES
 
 - **Buttons** → `cta-primary`, `cta-ghost`
 - **Cards** → `work-card`, `badge`
-- **Hero** → `hero-wordmark` (static black fill + white outline, container-free)
+- **Hero** → `hero-wordmark` (hollow at rest, fills solid on scroll, container-free)
 
 ## Do's and Don'ts
 
 - Do keep the background black and let images carry color.
 - Do use blue only for active states and primary actions.
-- Don't add gradients, glows, blurs or animated light to the hero wordmark — it is black fill with a plain white outline.
+- Don't add gradients, glows, blurs or animated light to the hero wordmark — it is a hollow black fill with a plain white outline that only gains a solid fill on scroll.
 - Don't put the wordmark in a plate, capsule, card or any rounded container.
 - Don't nest cards or wrap sections in framed panels — use hairlines and spacing for hierarchy, especially in About and Quick Start.
 - Don't stack copies of the word to fake a halo; letters must stay separate with a positive gap.
