@@ -111,7 +111,7 @@ export const SITE = {
       { label: 'Reply time', value: '24H' },
     ],
     toolsLabel: 'TOOLS',
-    tools: ['Plus Jakarta Sans', 'Inter', 'JetBrains Mono', 'React', 'Vite', 'Tailwind', 'GSAP', 'Figma', 'Photoshop', 'Lightroom', 'Premiere', 'DaVinci Resolve'],
+    tools: ['Plus Jakarta Sans', 'JetBrains Mono', 'Raleway', 'React', 'Vite', 'Tailwind', 'GSAP', 'Figma', 'Photoshop', 'Lightroom', 'Premiere', 'DaVinci Resolve'],
   },
 
   brandWall: {

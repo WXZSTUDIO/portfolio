@@ -24,7 +24,7 @@ typography:
     lineHeight: "1.12"
     letterSpacing: "-0.045em"
   body:
-    fontFamily: "Inter"
+    fontFamily: "Plus Jakarta Sans"
     fontWeight: 400
     fontSize: "16px"
     lineHeight: "1.7"
@@ -87,7 +87,7 @@ components:
 
 ## Overview
 
-WXZ STUDIO's landing page follows a monochrome studio grid: pure black stage, white type, one electric blue accent, and photography as the only color. The 12-slide credentials deck remains available at `./deck.html`.
+WXZ STUDIO's landing page follows a monochrome studio grid: pure black stage, white type, one electric blue accent, and photography as the only color. Type is deliberately limited to three families — Plus Jakarta Sans for all UI and display text, JetBrains Mono for labels, Raleway Bold for the hero wordmark — with no default Inter. The 12-slide credentials deck remains available at `./deck.html`.
 
 ## Colors
 
@@ -97,7 +97,7 @@ The hero wordmark uses only two grid tokens: `ink` for the glyph fill and `onInk
 
 ## Typography
 
-`display` is large, tight and confident, used for section titles. `heading` is used for service and card titles. `body` stays compact and left-aligned. `mono` labels navigation, eyebrow text, tags, numbers and buttons. The hero wordmark `wxz` is live SVG text in Raleway Bold (700), never an image file. Each letter is an independent `<text>` node; after `document.fonts.ready` the glyph advances are measured and the three letters are placed with an even positive gap (18u), so they never overlap and the group stays centred. Glyphs are filled `ink` with a thin `onInk` stroke — a black body inside a clean white border.
+`display` is large, tight and confident, used for section titles. `heading` is used for service and card titles. `body` uses the same Plus Jakarta Sans family as `display` at a compact size, staying left-aligned; no second general-purpose sans is loaded. `mono` labels navigation, eyebrow text, tags, numbers and buttons. The hero wordmark `wxz` is live SVG text in Raleway Bold (700), never an image file. Each letter is an independent `<text>` node; after `document.fonts.ready` the glyph advances are measured and the three letters are placed with an even positive gap (18u), so they never overlap and the group stays centred. Glyphs are filled `ink` with a thin `onInk` stroke — a black body inside a clean white border.
 
 ## Layout & Spacing
 
@@ -105,7 +105,7 @@ Desktop: full-width sections with `4vw` side padding, two-column work grid, thre
 
 ## Shapes
 
-`lg` on about and quick-start cards, `md` on photography plates, `pill` on buttons and tags, `sm` reserved for small utility corners. Hairlines replace heavy borders. The hero wordmark has **no container, plate, pill or rounded rectangle of any kind** — it sits directly on the black stage as three static outlined letters.
+`md` on photography plates, `pill` on buttons and tags, `sm` reserved for small utility corners. Hairlines replace heavy borders. The About and Quick Start sections are open editorial blocks built from a single top hairline plus spacing — no card frames, no stat-card surfaces, no nested panels. The hero wordmark has **no container, plate, pill or rounded rectangle of any kind** — it sits directly on the black stage as three static outlined letters.
 
 ## Motion & Micro-interactions
 
@@ -129,5 +129,6 @@ Chinese first; English is used only for structural labels (`PROJECTS`, `SERVICES
 - Do use blue only for active states and primary actions.
 - Don't add gradients, glows, blurs or animated light to the hero wordmark — it is black fill with a plain white outline.
 - Don't put the wordmark in a plate, capsule, card or any rounded container.
+- Don't nest cards or wrap sections in framed panels — use hairlines and spacing for hierarchy, especially in About and Quick Start.
 - Don't stack copies of the word to fake a halo; letters must stay separate with a positive gap.
 - Don't hotlink assets; everything lives in `public/assets/` and fonts are self-hosted through `@fontsource`.

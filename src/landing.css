@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
   /* clip (not hidden) keeps position: sticky working against the viewport */
   overflow-x: clip;
@@ -176,7 +176,8 @@ img, video { display: block; }
 
 /* ---------- quick start ---------- */
 .quick { padding-top: 30px; }
-.quick-card { border: 1px solid var(--line); border-radius: 18px; padding: clamp(32px, 5vw, 72px); }
+/* Open editorial block: a single top hairline, no enclosing card. */
+.quick-card { border-top: 1px solid var(--line); padding: clamp(32px, 5vw, 72px) 0 0; }
 .quick-title { margin: 18px 0 20px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(34px, 4.6vw, 68px); font-weight: 600; letter-spacing: -.055em; line-height: 1.05; }
 .quick-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 60px; background: var(--line); border-top: 1px solid var(--line); }
 .quick-step { background: var(--bg); padding: 28px 24px 0; }
@@ -185,12 +186,14 @@ img, video { display: block; }
 .quick-step p { color: var(--muted); font-size: 13px; line-height: 1.7; }
 
 /* ---------- about ---------- */
+/* Ruled editorial rows + open stat columns. No cards, no card-in-card. */
 .about { padding-top: 40px; }
-.about-card { border: 1px solid var(--line); border-radius: 18px; padding: clamp(28px, 4vw, 56px); margin-bottom: 14px; }
+.about-card { border-top: 1px solid var(--line); padding: 34px 0; }
+.about-card:last-of-type { border-bottom: 1px solid var(--line); }
 .about-head .display-title { margin-top: 20px; }
 .about-body p, .about-closing p { margin: 0; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.68; }
-.about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
-.stat-card { background: var(--surface-2); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; }
+.about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 8px 0 34px; }
+.stat-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 120px; }
 .stat-card span { color: var(--muted); font-size: 11px; }
 .stat-card strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(38px, 4vw, 58px); font-weight: 600; letter-spacing: -.05em; }
 .tool-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
