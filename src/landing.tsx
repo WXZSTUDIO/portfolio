@@ -40,11 +40,13 @@ function TopNav() {
 /* ------------------------------------------------------------------ *
  * Wordmark: hollow at rest, solid while scrolling
  *
- * Two perfectly aligned glyph layers share the same measured geometry.
- * The base layer is a black fill + white outline (hollow). A second
- * layer is a white fill whose OPACITY rises with scroll progress —
- * opacity is compositor-only, so the hollow → solid transition never
- * triggers layout or paint. No glow, no colour sweep, no hover motion.
+ * ONE glyph per letter, measured after the font loads so w / x / z
+ * never overlap. The hollow → solid transition changes only the fill
+ * colour (black → white) on that single element; the white outline is
+ * painted by the same node, so it can never double up or drift.
+ * Stacked glyph layers were removed: two antialiased copies of the
+ * same outline shimmered and swallowed each other's inner stroke.
+ * No glow, no colour sweep, no hover motion.
  * ------------------------------------------------------------------ */
 const CHARS = SITE.wordmark.split('')
 
@@ -80,16 +82,9 @@ function Wordmark() {
 
   return (
     <svg className="lg-svg" viewBox="0 0 1000 320" ref={svgRef} aria-hidden="true">
-      {/* base: hollow — black fill dissolves into the stage, white outline stays */}
-      <g className="lg-set lg-outline">
+      <g className="lg-set">
         {CHARS.map(ch => (
           <text key={ch} className="lg-glyph" data-ch={ch} y={275} textAnchor="start">{ch}</text>
-        ))}
-      </g>
-      {/* overlay: solid — white fill fades in on scroll; opacity only, GPU friendly */}
-      <g className="lg-set lg-solid">
-        {CHARS.map(ch => (
-          <text key={ch} className="lg-glyph lg-glyph-solid" data-ch={ch} y={275} textAnchor="start">{ch}</text>
         ))}
       </g>
     </svg>
@@ -110,7 +105,7 @@ function Hero() {
     if (reduced) {
       // Static, hollow wordmark: no scale, no fill transition.
       scaleEl.style.transform = 'translate3d(0,0,0) scale(1)'
-      zone.style.setProperty('--solid', '0')
+      zone.style.setProperty('--wm-fill-now', '#000000')
       return
     }
 
@@ -123,10 +118,11 @@ function Hero() {
       const eased = p * p * (3 - 2 * p) // smoothstep
       // transform only → compositor, no reflow.
       scaleEl.style.transform = `translate3d(0,0,0) scale(${(1 - eased * 0.78).toFixed(4)})`
-      // hollow → solid: the white-fill layer reaches full opacity a little
-      // before the sticky stage ends. Opacity is compositor-only.
+      // hollow → solid: interpolate the SAME glyph's fill from black to white.
+      // One node paints outline + fill, so the outline never doubles or drifts.
       const fill = Math.min(1, Math.max(0, p / 0.82))
-      zone.style.setProperty('--solid', (fill * fill * (3 - 2 * fill)).toFixed(4))
+      const g = Math.round((fill * fill * (3 - 2 * fill)) * 255)
+      zone.style.setProperty('--wm-fill-now', `rgb(${g} ${g} ${g})`)
       zone.style.setProperty('--p', p.toFixed(4))
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(render) }

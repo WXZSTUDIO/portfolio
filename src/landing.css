@@ -30,6 +30,8 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; color: inherit; }
+/* Keyboard focus must be visible on the dark stage (HIG: accessibility). */
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 img, video { display: block; }
 .mono { font-family: 'JetBrains Mono', monospace; }
 .eyebrow { font-size: 11px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
@@ -66,14 +68,15 @@ img, video { display: block; }
   1. .hero-zone   = outer scroll region driving the effect
   2. .hero        = sticky inner layer, pinned to the viewport
   3. .mark-scale  = JS scroll-driven transform: scale() ONLY
-  4. .lg-svg      = two aligned glyph layers: a hollow base (black fill +
-                    white stroke) and a solid white-fill overlay whose
-                    OPACITY is driven by --solid. No glow, no gradient,
-                    no dash animation, no hover motion, no container.
+  4. .lg-svg      = ONE <text> per letter. Scroll animates only its fill
+                    colour (--wm-fill-now, black → white); the white
+                    outline belongs to the same node, so it never
+                    doubles or drifts. No glow, no gradient, no dash,
+                    no hover motion, no container.
 */
 .hero-zone {
   --p: 0;
-  --solid: 0;
+  --wm-fill-now: #000000;
   position: relative;
   height: 190vh;
 }
@@ -109,17 +112,11 @@ img, video { display: block; }
   font-family: 'Raleway', sans-serif;
   font-weight: 700;
   font-size: 450px;
-  fill: var(--wm-fill);
+  fill: var(--wm-fill-now);
   stroke: var(--wm-stroke);
   stroke-width: var(--wm-stroke-w);
   stroke-linejoin: miter;
   stroke-linecap: round;
-}
-/* solid overlay sits exactly on the hollow glyphs; only opacity animates */
-.lg-solid .lg-glyph-solid {
-  fill: #ffffff;
-  stroke: transparent;
-  opacity: var(--solid);
 }
 .hero-cta { position: absolute; right: 4vw; bottom: 92px; }
 .hero-scroll {
