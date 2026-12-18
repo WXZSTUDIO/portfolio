@@ -4,8 +4,8 @@
 export const COMPANY = {
   name: 'WXZ STUDIO',
   eyebrow: 'COMPANY PROFILE & PARTNERSHIP CREDENTIALS',
-  tagline: '把画面拍得清楚，也让它被记住',
-  taglineEn: 'Frame your brand.',
+  tagline: 'make it seen.',
+  taglineEn: 'make it seen.',
   headlineMetric: '14 件品牌影像作品',
   cities: 'Seoul · Global Clients',
   citiesZh: '首尔 · 服务全球客户',

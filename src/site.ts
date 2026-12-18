@@ -34,7 +34,7 @@ export const SITE = {
       { value: '03', label: '服务语言' },
       { value: '10Y', label: '影像与制作经验' },
     ],
-    body: 'WXZ STUDIO 常驻首尔，为品牌提供从企划、拍摄到后期的影像服务。我们把画面拍清楚，也让它被记住——广告、品牌内容、零售空间与人物现场，使用同一套视觉语言。',
+    body: 'WXZ STUDIO 常驻首尔，为品牌提供从企划、拍摄到后期的影像服务。广告、品牌内容、零售空间与人物现场，使用同一套视觉语言——让品牌被看见。',
     more: '更多关于我们',
     moreHref: '#about',
     buttons: [
@@ -167,7 +167,7 @@ export const SITE = {
 
   footer: {
     brand: 'WXZ STUDIO',
-    tagline: '把画面拍得清楚，也让它被记住。',
+    tagline: 'make it seen.',
     columns: [
       { title: '导航', links: [
         { label: '作品', href: '#work' },
